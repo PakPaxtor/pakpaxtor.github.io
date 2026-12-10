@@ -721,6 +721,45 @@ html.land .hero-clients{margin:1.6rem 4vw 0 47vw;align-items:flex-start}
 html.land .hero-clients>div{justify-content:flex-start}
 html.land .band{display:none}
 html.land .work{padding:1.4rem 4vw 46vh 47vw}
+/* el monitor sigue bajando: Balay y el laboratorio son la misma columna que Publicidad */
+#programacion,#making{padding-bottom:13vh;min-height:0}
+.work.making,.work.lab{background:none;z-index:auto;padding-top:11vh}
+.work.making::before,.work.lab::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:11vh}
+.work.making .lead,.work.lab .lead{max-width:34rem}
+.making .castp{max-width:34rem;margin:1.4rem 0 0}
+.cmph{display:flex;align-items:center;gap:.8rem;margin-top:1.5rem;max-width:34rem;color:var(--mut);line-height:1.6}
+.cmph i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f4f4f1;color:#0a0a0b;font:500 .8rem/1 "Geist Mono",monospace;font-style:normal;letter-spacing:.05em}
+.making .credits{margin-top:2rem;gap:.9rem 2rem}
+.view .cmp-v{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;z-index:1;background:#000 center/cover no-repeat}
+.view .cmp-v .tag{top:auto;bottom:16px;font-size:11px;padding:6px 9px;border-radius:3px}
+.view .cmp-v .tag.l{left:16px}.view .cmp-v .tag.r{right:16px}
+.view .cmp-v .bar i{width:52px;height:52px;margin:-26px 0 0 -26px;font-size:15px}
+.view .osd{z-index:2}
+#noise,.pbar{pointer-events:none}
+.dev.cmpm #playKey,.dev.cmpm #bigKey{display:none}
+.dev.cmpm .pbar{opacity:1}
+.dev.sm .view .cmp-v .tag{font-size:17px;bottom:14px}
+.dev.sm .view .cmp-v .bar i{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:24px}
+.work.lab .groups{margin-top:clamp(2.6rem,7vh,4.6rem);gap:clamp(3.2rem,9vh,5.5rem)}
+.work.lab .grp-h{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.5rem 1rem;padding-bottom:1.1rem;margin-bottom:0;border-bottom:0}
+.work.lab .grp-h h3{font-size:clamp(2rem,3.9vw,3.7rem)}
+.work.lab .grp-h p{grid-column:1/-1;max-width:34rem;min-width:0}
+.work.lab .subh{display:block;margin:2.4rem 0 .9rem}
+.work.lab .guide+.subh{margin-top:3rem}
+.work.lab .subh h4{display:flex;align-items:center;gap:.6rem;font:500 .74rem/1.3 "Geist Mono",monospace;font-stretch:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.work.lab .subh h4::before{content:"";flex:none;width:.42rem;height:.42rem;border-radius:50%;background:var(--red)}
+.work.lab .subh p{margin-top:.45rem;max-width:32rem;color:var(--mut);font-size:.95rem;line-height:1.45}
+.work.lab .igm{margin-top:clamp(2.4rem,6vh,4rem);padding:1.4rem 1.5rem 1.6rem;border:1px solid var(--line);border-radius:14px;display:grid;gap:.7rem;justify-items:start}
+.work.lab .igm h3{font-family:var(--disp);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:.92}
+.work.lab .igm p{color:var(--mut)}
+@media (max-width:899px){
+  #programacion,#making{padding-bottom:3.2rem}
+  .work.making,.work.lab{padding-top:3rem}
+  .work.making::before,.work.lab::before{margin-bottom:3rem}
+  .work.making,.work.lab{scroll-margin-top:var(--bandH)}
+}
+html.land .work.making,html.land .work.lab{padding-top:1.4rem}
+html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
 </style>
 </head>
 <body>
@@ -754,6 +793,13 @@ html.land .work{padding:1.4rem 4vw 46vh 47vw}
             <div class="view" id="view">
               <div class="blur" id="blur"></div>
               <video id="vid" muted loop playsinline preload="auto"></video>
+              <div class="cmp-v" id="cmpv" hidden>
+                <video class="cb" muted playsinline preload="none" poster="p/balay-con.jpg" src="v/balay-con.mp4"></video>
+                <video class="ca" muted playsinline preload="none" poster="p/balay-sin.jpg" src="v/balay-sin.mp4"></video>
+                <span class="tag l" data-en="Live action">Rodaje</span><span class="tag r" data-en="With AI cats">Con gatos de IA</span>
+                <div class="bar" aria-hidden="true"><i>‹ ›</i></div>
+                <input type="range" min="0" max="100" step="1" value="50" aria-label="Comparar el plano sin gatos y con gatos" data-en-aria-label="Compare the shot without and with cats">
+              </div>
               <div class="osd" id="osd"><b id="osdCh">01</b><span id="osdName"></span></div>
               <div class="osd2" data-en="SOUND ON">CON SONIDO</div>
             </div>
@@ -795,45 +841,32 @@ html.land .work{padding:1.4rem 4vw 46vh 47vw}
     <ol class="guide" id="guide"></ol>
     <p class="hint mono" data-en="← → change piece · “Sound” plays it in full">← → cambian de pieza · «Sonido» la pone entera</p>
   </section>
-</div>
 
-<section class="sec making" id="making">
-  <div class="head rv">
+  <section class="work making" id="making">
     <p class="eyebrow" data-en="Hybrid production · Balay case study">Producción híbrida · Caso Balay</p>
     <h2 class="h2">No te rayes,<br>que no se raya</h2>
     <p class="lead" data-en="An example of hybrid production: a real shoot with an actress and a set, and cats generated with AI. FAADA Award at Publifestival 2026.">Un ejemplo de producción híbrida: rodaje real con actriz y decorado, y gatos generados con IA. Premio FAADA en Publifestival 2026.</p>
-  </div>
-  <p class="castp rv" data-en="&lt;b>With and without cats.&lt;/b> The actress does her take without a single cat on set: nobody has to talk twelve cats into sitting still. The cats are then generated with generative AI and composited in post over the live-action footage. Drag the bar to compare."><b>Con y sin gatos.</b> La actriz hace su toma sin un solo gato en plató: nadie tiene que convencer a doce gatos de quedarse quietos. Después los gatos se generan con IA generativa y se integran en postproducción sobre el rodaje real. Arrastra la barra para comparar.</p>
-  <figure class="cmp rv" id="cmp">
-    <div class="cmp-v">
-      <video class="cb" muted playsinline preload="none" poster="p/balay-con.jpg" src="v/balay-con.mp4"></video>
-      <video class="ca" muted playsinline preload="none" poster="p/balay-sin.jpg" src="v/balay-sin.mp4"></video>
-      <span class="tag l" data-en="Live action">Rodaje</span><span class="tag r" data-en="With AI cats">Con gatos de IA</span>
-      <div class="bar" aria-hidden="true"><i>‹ ›</i></div>
-      <input type="range" min="0" max="100" step="1" value="50" aria-label="Comparar el plano sin gatos y con gatos" data-en-aria-label="Compare the shot without and with cats">
+    <p class="castp" data-en="&lt;b>With and without cats.&lt;/b> The actress does her take without a single cat on set: nobody has to talk twelve cats into sitting still. The cats are then generated with generative AI and composited in post over the live-action footage."><b>Con y sin gatos.</b> La actriz hace su toma sin un solo gato en plató: nadie tiene que convencer a doce gatos de quedarse quietos. Después los gatos se generan con IA generativa y se integran en postproducción sobre el rodaje real.</p>
+    <p class="cmph mono"><i>‹ ›</i><span data-en="Drag the bar on the monitor · Left, what was shot · Right, the finished spot">Arrastra la barra del monitor · A la izquierda, lo que se rodó · A la derecha, el spot final</span></p>
+    <div class="credits">
+      <div data-en="&lt;span>My role&lt;/span>AI consulting in pre-production and generation of the cats"><span>Mi papel</span>Consultoría de IA en preproducción y generación de los gatos</div>
+      <div><span data-en="Client">Cliente</span>Balay</div>
+      <div class="cz"><span data-en="Agency">Agencia</span>Sra. Rushmore</div>
+      <div class="cz"><span data-en="Production">Producción</span>Attic Films</div>
+      <div><span data-en="Director">Dirección</span>César Conti</div>
+      <div class="cz"><span data-en="Compositing and post">Integración y post</span>Sinedie</div>
     </div>
-    <figcaption><i></i><span data-en="Left, what was shot · Right, the finished spot">A la izquierda, lo que se rodó · A la derecha, el spot final</span></figcaption>
-  </figure>
-  <div class="credits rv">
-    <div data-en="&lt;span>My role&lt;/span>AI consulting in pre-production and generation of the cats"><span>Mi papel</span>Consultoría de IA en preproducción y generación de los gatos</div>
-    <div><span data-en="Client">Cliente</span>Balay</div>
-    <div class="cz"><span data-en="Agency">Agencia</span>Sra. Rushmore</div>
-    <div class="cz"><span data-en="Production">Producción</span>Attic Films</div>
-    <div><span data-en="Director">Dirección</span>César Conti</div>
-    <div class="cz"><span data-en="Compositing and post">Integración y post</span>Sinedie</div>
-  </div>
-</section>
+  </section>
 
-<div class="ticker" aria-label="Marcas" data-en-aria-label="Brands"><div class="tr" id="tr"></div></div>
-
-<section class="sec lab" id="laboratorio">
-  <div class="head rv">
+  <section class="work lab" id="laboratorio">
     <p class="eyebrow" data-en="Lab · R&amp;D">Laboratorio · I+D</p>
     <h2 class="h2" data-en="Own work&lt;br>and &lt;em>experiments&lt;/em>">Obra propia<br>y <em>experimentos</em></h2>
-    <p class="lead" data-en="Music videos, fiction and tests the studio makes without a brief.">Videoclips, ficción y pruebas que salen del estudio sin encargo.</p>
-  </div>
-  <div class="groups" id="wall"></div>
-</section>
+    <p class="lead" data-en="Music videos, fiction and tests the studio makes without a brief. They play on the same monitor: scroll down or click one.">Videoclips, ficción y pruebas que salen del estudio sin encargo. Se ven en el mismo monitor: baja o pulsa una.</p>
+    <div class="groups" id="wall"></div>
+  </section>
+</div>
+
+<div class="ticker" aria-label="Marcas" data-en-aria-label="Brands"><div class="tr" id="tr"></div></div>
 
 <section class="sec" id="estudio">
   <div class="about">
@@ -970,10 +1003,7 @@ const LAB=[
  {g:'exp',s:'vlog',id:'vlog',t:'Vlog',k:'Personaje',d:'0:36',n:'Un vlog por la calle que se va torciendo.'},
  {g:'exp',s:'vlog',id:'spider',t:'Spider Interview',k:'Criatura',d:'0:30',n:'Una entrevista en el banco de un parque con alguien hecho de arañas.'},
  {g:'exp',s:'vlog',id:'giant',t:'Giant Village',k:'Prueba de escala',d:'0:30',n:'Un paseo por encima de un gigante dormido.'},
- {g:'exp',s:'cont',id:'pov',t:'Sueños en primera persona',k:'Punto de vista',d:'0:59',n:'Un sueño visto desde dentro: tus manos, un prado y un zorro de cristal.'},
- {g:'exp',s:'cont',id:'pov2',t:'Sueños en primera persona · Plastilina',k:'Punto de vista',d:'0:44',n:'El mismo sueño, ahora por un valle de plastilina.'},
  {g:'exp',s:'cont',id:'dopamina',t:'Dopamina',k:'Cambio de mundo',d:'0:26',n:'Un personaje pasa de un prado de plastilina a un callejón de neón sin cortar el plano.'},
- {g:'exp',s:'corto',id:'byn',t:'El archivo',k:'Blanco y negro',d:'0:30',n:'Manos, estanterías sin fin y un despertador: medio minuto en blanco y negro.'},
  {g:'exp',s:'recast',id:'coche',t:'Motion Recast · Carretera',k:'Motion transfer',d:'0:18',n:'Una maqueta 3D marca la cámara y el movimiento del plano final. La maqueta va en la esquina.'},
  {g:'exp',s:'tm',id:'constantinopla',t:'Time Machine · Constantinopla, 1453',k:'Automatización · 2025',d:'1:45',n:'Constantinopla en 1453: guion, planos y montaje generados de forma automática.'},
  {g:'exp',s:'tm',id:'newyork',t:'Time Machine · Nueva York, 2050',k:'Automatización · 2025',d:'1:45',n:'El mismo sistema con otra fecha y otra ciudad: Nueva York en 2050.'},
@@ -985,12 +1015,10 @@ const SUBS=[
  ['kfg','Universo Kung fu gitano','Una historia que lleva años rondándome la cabeza. La voy sacando poco a poco.','The Kung fu gitano universe','A story that has been going round my head for years. I’m letting it out bit by bit.'],
  ['modelo','Hablando con el modelo','Le pregunto directamente al modelo de vídeo y dejo que conteste.','Talking to the model','I ask the video model directly and let it answer.'],
  ['vlog','Vlog por el multiverso','Integración hiperrealista: me meto yo mismo en la IA y hago de vlogger por otros mundos.','A vlog across the multiverse','Hyperreal integration: I put myself inside the AI and vlog my way through other worlds.'],
- ['cont','Planos continuos','Vídeos largos de una sola toma, de hasta un minuto, sin un corte.','Continuous takes','Long single-take videos, up to a minute, without a cut.'],
- ['corto','Cine en corto','Clips de 30 a 45 segundos con acabado de cine, cada uno en un estilo.','Short-form cinema','30 to 45 second clips with a cinema finish, each in its own style.'],
+ ['cont','Plano continuo','Un cambio de mundo entero dentro de una sola toma, sin un corte.','Continuous take','A whole change of world inside a single take, without a cut.'],
  ['recast','Motion Recast','Una maqueta 3D marca la cámara y el movimiento; la IA pone la imagen final.','Motion Recast','A 3D mock-up sets the camera and the movement; AI delivers the final image.'],
  ['tm','Time Machine','Automatización: le das una fecha y una ciudad y entrega un documental. Escribe el guion, genera los planos y los monta solo.','Time Machine','Automation: give it a date and a city and it delivers a documentary. It writes the script, generates the shots and edits them on its own.']
 ];
-const SUBLIM=4;
 /* inglés: solo lo que cambia respecto al español */
 const EN={
  reel:{n:'Under a minute with the best of the studio.'},
@@ -1012,7 +1040,6 @@ const EN={
  actionpak:{k:'Trailer',n:'The trailer for an action film starring Pak.'},
  shane:{t:'Noir in Málaga',k:'Thriller · scene',n:'A film noir night between the harbour and the rooftops, Shane Black style.'},
  scrapguts:{n:'Clay, science and chaos from the interdimensional junkyard.'},
- pov:{t:'First-person dreams',k:'Point of view',n:'A dream seen from the inside: your hands, a meadow and a glass fox.'},
  preguntas:{k:'Talking to the model',n:'Sixteen questions put to Seedance 2.5 with no answer written for it: what you see is what it replied.'},
  spider:{k:'Creature',n:'An interview on a park bench with someone made of spiders.'},
  vlog:{k:'Character',n:'A street vlog that slowly goes wrong.'},
@@ -1020,8 +1047,6 @@ const EN={
  coche:{t:'Motion Recast · Road',n:'A 3D mock-up sets the camera and the movement of the final shot. The mock-up sits in the corner.'},
  giant:{k:'Scale test',n:'A walk across a sleeping giant.'},
  furia:{k:'Character',n:'The man in the car park is calling out the kid who does kung fu.'},
- byn:{t:'The archive',k:'Black and white',n:'Hands, endless shelves and an alarm clock: half a minute in black and white.'},
- pov2:{t:'First-person dreams · Clay',k:'Point of view',n:'The same dream, now through a valley of clay.'},
  constantinopla:{t:'Time Machine · Constantinople, 1453',k:'Automation · 2025',n:'Constantinople in 1453: script, shots and edit generated automatically.'},
  newyork:{t:'Time Machine · New York, 2050',k:'Automation · 2025',n:'The same system with another date and another city: New York in 2050.'},
  roma:{t:'Time Machine · Rome, AD 117',k:'Automation · 2025',n:'Rome in AD 117, generated from start to finish by Time Machine from the date and the city.'}
@@ -1047,7 +1072,7 @@ const hd=(w,en)=>{const g=k=>(w.cr||[]).filter(c=>c[0]===k).map(c=>crV(c,en)),cl
 const XC=['#c9627f','#6f8fe0','#4fb59a','#d9a03f','#9a7bd6'];
 /* piezas que solo salen en la tele, sin ficha en el laboratorio */
 const TVX=[];
-[...LAB,...TVX].forEach((l,i)=>W.push({id:l.id,x:1,g:l.g,col:XC[i%XC.length],s:l.t,c:l.k,t:l.t,k:l.k,r:'',d:l.d}));
+[...LAB,...TVX].forEach((l,i)=>W.push({id:l.id,x:1,g:l.g,sr:l.s||'',col:XC[i%XC.length],s:l.t,c:l.k,t:l.t,k:l.k,r:'',d:l.d,n:l.n}));
 const sub=w=>w.x?Tw(w,'k'):Tw(w,'c'),kind=w=>w.h?'':w.x?'LAB':Tw(w,'k').toUpperCase();
 const BRANDS=['Magnum','Atlético de Madrid','KFC','ING','Taco Bell','Balay','Izertis','Verisure','Sincrolab','History Channel','BBVA','BBC','Amazon','Telefónica'];
 
@@ -1070,9 +1095,22 @@ const gctx=glow.getContext('2d');let gN=0;
 /* programación */
 const ADS=W.filter(w=>!w.h&&!w.x).length,num=i=>W[i].h?'Reel':pad(W.slice(0,i+1).filter(w=>!w.h&&!w.x).length);
 /* en la portada cada pieza es un canal (01 a N); en la lista de Publicidad se numeran solo los anuncios */
-const chl=i=>{const w=W[i];return spy()&&!w.h&&!w.x?num(i)+' / '+pad(ADS):'CH '+pad(i+1)+' / '+pad(W.length)};
-guide.innerHTML=W.map((w,i)=>'<li class="row" data-i="'+i+'"'+(w.h||w.x?' hidden':'')+'><button class="row-h" type="button" aria-label="'+A(num(i)+' · '+w.s+' · '+w.t)+'"><span class="n">'+num(i)+'</span><span class="tt"><em'+D(hd(w,1))+'>'+hd(w,0)+'</em><strong'+Dx(w,'t')+'>'+w.t+'</strong></span><span class="m">'+w.k+'<br>'+w.d+'</span></button><div class="row-b"><div><div class="in">'+(w.n?'<p'+Dx(w,'n')+'>'+w.n+'</p>':'')+'<div class="crg"'+D(crH(w,1))+'>'+crH(w,0)+'</div><button class="snd" type="button"><i>▶</i><span>Ver con sonido</span></button><button class="xlr" type="button">'+XL+'<span data-en="View large">Ver en grande</span></button></div></div></div></li>').join('');
-const rows=$$('.row'),heads=$$('.row-h');
+const chl=i=>{const w=W[i];return spy()&&!w.h?(w.x?(w.no||'')+' / '+pad(W.filter(o=>o.x&&o.g===w.g).length):num(i)+' / '+pad(ADS)):'CH '+pad(i+1)+' / '+pad(W.length)};
+/* una fila por pieza: los anuncios en Publicidad y la obra propia en el laboratorio; todas mandan en el mismo monitor */
+const rowBtns='<button class="snd" type="button"><i>▶</i><span>Ver con sonido</span></button><button class="xlr" type="button">'+XL+'<span data-en="View large">Ver en grande</span></button>';
+const rowHTML=(w,i,no)=>w.x
+ ?'<li class="row" data-i="'+i+'"><button class="row-h" type="button" aria-label="'+A(w.t)+'"><span class="n">'+no+'</span><span class="tt"><em'+Dx(w,'k')+'>'+w.k+'</em><strong'+Dx(w,'t')+'>'+w.t+'</strong></span><span class="m">'+w.d+'</span></button><div class="row-b"><div><div class="in">'+(w.n?'<p'+Dx(w,'n')+'>'+w.n+'</p>':'')+rowBtns+'</div></div></div></li>'
+ :'<li class="row" data-i="'+i+'"'+(w.h?' hidden':'')+'><button class="row-h" type="button" aria-label="'+A(num(i)+' · '+w.s+' · '+w.t)+'"><span class="n">'+num(i)+'</span><span class="tt"><em'+D(hd(w,1))+'>'+hd(w,0)+'</em><strong'+Dx(w,'t')+'>'+w.t+'</strong></span><span class="m">'+w.k+'<br>'+w.d+'</span></button><div class="row-b"><div><div class="in">'+(w.n?'<p'+Dx(w,'n')+'>'+w.n+'</p>':'')+'<div class="crg"'+D(crH(w,1))+'>'+crH(w,0)+'</div>'+rowBtns+'</div></div></div></li>';
+guide.innerHTML=W.map((w,i)=>w.x?'':rowHTML(w,i)).join('');
+const wall=$('#wall');
+wall.innerHTML=GROUPS.map(([g,t,p,te,pe])=>{
+  const it=W.map((w,i)=>[w,i]).filter(x=>x[0].x&&x[0].g===g),n=it.length;let k=0;
+  const list=xs=>'<ol class="guide">'+xs.map(x=>rowHTML(x[0],x[1],x[0].no=pad(++k))).join('')+'</ol>';
+  const head='<div class="grp-h"><h3'+D(te)+'>'+t+'</h3><span class="mono"'+D(pad(n)+' pieces')+'>'+pad(n)+' piezas</span><p'+D(pe)+'>'+p+'</p></div>';
+  /* los experimentos van por series, cada una con su explicación */
+  return '<div class="grp">'+head+(g==='exp'?SUBS.map(([key,st,sp,ste,spe])=>{const xs=it.filter(x=>x[0].sr===key);return xs.length?'<div class="subh"><h4'+D(ste)+'>'+st+'</h4><p'+D(spe)+'>'+sp+'</p></div>'+list(xs):''}).join(''):list(it))+'</div>';
+}).join('')+'<div class="igm"><h3 data-en="The latest, on Instagram">Lo último, en Instagram</h3><p data-en="The newest tests show up there first.">Las pruebas más recientes salen primero ahí.</p><a class="btn" href="https://www.instagram.com/pakpaxtor/" target="_blank" rel="noopener">Instagram @pakpaxtor ↗</a></div>';
+const rows=[],heads=[];$$('.row').forEach(r=>{rows[+r.dataset.i]=r;heads[+r.dataset.i]=r.querySelector('.row-h')});
 $('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);$('#statN').textContent=W.filter(w=>!w.x).length+LAB.length;$('#statB').textContent=BRANDS.length;
 $('#tr').innerHTML=[...BRANDS,...BRANDS].map(b=>'<span>'+b+'</span>').join('');$('#heroClients').innerHTML=BRANDS.map(b=>'<span>'+b+'</span>').join('');$('#bw').innerHTML=BRANDS.map((b,i)=>'<span>'+b+(i<BRANDS.length-1?'<i>/</i>':'')+'</span>').join(' ');
 
@@ -1176,10 +1214,11 @@ function loadLoop(){
 vid.addEventListener('loadeddata',tuned);
 /* con el sonido activado, al acabar un vídeo la tele pasa al canal siguiente, también con sonido */
 vid.addEventListener('ended',()=>{if(!sound){if(manual&&cur>=0){if(!spy()&&zoneOn)setCh(step(1),true);else if(!W[cur].h){try{vid.currentTime=0}catch(_){ }const p=vid.play();if(p)p.catch(()=>{})}}return}if(wantSound&&!spy()&&zoneOn){lastUser=performance.now();setCh(step(1),true)}else{rested=true;stopSound()}});
-const auto=()=>wantSound&&zoneOn&&!rested&&labLive<0&&cine.hidden,load=()=>auto()?playSound():loadLoop();
+const auto=()=>wantSound&&zoneOn&&!rested&&cine.hidden,load=()=>auto()?playSound():loadLoop();
 
 function setCh(i,now){
   if(i===cur||i<0)return;
+  if(cmpOn)cmpExit();
   if(sound)stopSound(true);rested=false;
   cur=i;const w=W[i];
   rows.forEach((r,j)=>r.classList.toggle('on',j===i));
@@ -1197,7 +1236,7 @@ function labels(){
   rows.forEach((r,j)=>{const on=sound&&j===cur;r.querySelector('.snd i').textContent=on?'■':'▶';r.querySelector('.snd span').textContent=on?T('Parar','Stop'):T('Ver con sonido','Watch with sound')});
 }
 function playSound(){
-  if(cur<0)return;if(typeof labStop==='function')labStop();clearTimeout(loadT);sound=wantSound=true;rested=false;lastUser=performance.now();
+  if(cur<0)return;clearTimeout(loadT);sound=wantSound=true;rested=false;lastUser=performance.now();
   const w=W[cur];audio();if(!isFull(w)){tune(90);vid.src='v/'+w.id+'.mp4'}else burst(200);vid.loop=false;vid.muted=false;
   const p=vid.play();if(p)p.catch(()=>{vid.muted=true;vid.play().catch(()=>{})});
   dev.classList.add('live');labels();
@@ -1222,7 +1261,13 @@ function goRow(i){
   lockUntil=performance.now()+1100;setCh(i,true);
   scrollTo({top:y,behavior:RM?'auto':'smooth'});
 }
-function change(dir){lastUser=performance.now();manual=true;const i=step(dir);if(spy())goRow(i);else setCh(i,true)}
+/* en la lista, entre el último anuncio y la primera pieza del laboratorio está el caso Balay */
+function change(dir){
+  lastUser=performance.now();manual=true;
+  if(!spy()){setCh(step(dir),true);return}
+  const v=visible(),lab=v.filter(i=>W[i].x),ads=v.filter(i=>!W[i].x),a=ads[ads.length-1],b=lab[0];
+  if(cmpOn)goRow(dir>0?b:a);else if((dir>0&&cur===a)||(dir<0&&cur===b))goCase();else goRow(step(dir));
+}
 $('#chUp').onclick=()=>change(1);$('#chDn').onclick=()=>change(-1);
 playKey.onclick=toggleSound;
 heads.forEach((h,i)=>h.onclick=()=>{lastUser=performance.now();if(i===cur&&spy())toggleSound();else goRow(i)});
@@ -1262,7 +1307,7 @@ function frame(now){
   view.style.width=mix(736,414,q).toFixed(1)+'px';view.style.height=mix(414,736,q).toFixed(1)+'px';
   view.style.transform='translate(-50%,-50%) rotate('+(-S.rz).toFixed(2)+'deg)';
   glow.style.transform='translate3d('+S.x.toFixed(1)+'px,'+S.y.toFixed(1)+'px,0) scale('+(S.s*1.14).toFixed(3)+')';
-  if((gN++&3)===0&&vid.readyState>=2&&vid.style.opacity!=='0'){try{gctx.globalAlpha=.3;gctx.drawImage(vid,0,0,32,18)}catch(err){}}
+  if((gN++&3)===0){const gv=cmpOn?cmpB:vid;if(gv.readyState>=2&&(cmpOn||vid.style.opacity!=='0')){try{gctx.globalAlpha=.3;gctx.drawImage(gv,0,0,32,18)}catch(err){}}}
   if(mob){band.style.opacity=clamp((p-.7)/.3,0,1).toFixed(2);heroCopy.style.opacity=heroCl.style.opacity=''}
   else{ghost.style.opacity=clamp((p-.6)/.4,0,1).toFixed(2);heroCopy.style.opacity=clamp(1-p*2.2,0,1).toFixed(2);heroCl.style.opacity=clamp(1-p*3.2,0,1).toFixed(2)}
   /* qué canal toca */
@@ -1272,17 +1317,21 @@ function frame(now){
       if(sound&&cur>=0){const r=rows[cur].getBoundingClientRect();hold=r.bottom>(mob?bandH:0)&&r.top<vh}
       if(!hold){
         const y=spyY();let best=-1,bd=1e9;
-        heads.forEach((h,i)=>{if(rows[i].hidden)return;const r=h.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=i}});
-        if(best>=0&&best!==cur)setCh(best);
+        const cb=caseEl.getBoundingClientRect();
+        if(cb.top+vh*.03<y&&cb.bottom>y){if(!cmpOn)cmpEnter()}
+        else{heads.forEach((h,i)=>{if(rows[i].hidden)return;const r=h.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=i}});
+        if(best>=0&&best!==cur)setCh(best)}
       }
     }
+  }else if(cmpOn){setCh(lastCh,true)
   }else if(!RM&&!sound&&!document.hidden&&now-lastUser>7000&&now-lastZap>4300&&!(cur>=0&&W[cur].h&&!vid.ended&&now-chT<90000)&&!(manual&&cur>=0&&!vid.ended&&now-chT<(vid.duration||90)*1000+8000)){
     lastZap=now;if(cur>=0)setCh(step(1));
   }
   /* al entrar o salir de la lista cambia entre el bucle corto y el anuncio entero */
   if(!sound&&cur>=0&&wantFull()!==full&&now>modeT){modeT=now+500;clearTimeout(loadT);load()}
   /* barra de progreso */
-  if(vid.duration){
+  if(cmpOn){if(cmpB.duration)lcdBar.style.width=(cmpB.currentTime/cmpB.duration*100).toFixed(1)+'%'}
+  else if(vid.duration){
     lcdBar.style.width=(vid.currentTime/vid.duration*100).toFixed(1)+'%';
     if(sound||full)lcdT.textContent=fmt(vid.currentTime)+' / '+fmt(vid.duration);
   }
@@ -1291,60 +1340,54 @@ function frame(now){
 /* pausar lo que no se ve */
 new IntersectionObserver(es=>{
   zoneOn=es[es.length-1].isIntersecting;
-  if(!zoneOn){if(sound)stopSound(true);vid.pause()}else if(cur>=0){if(auto())playSound();else if(!vid.src||vid.muted===false)loadLoop();else{const p=vid.play();if(p)p.catch(()=>{})}}
+  if(!zoneOn){if(sound)stopSound(true);vid.pause();if(cmpOn)cmpPause()}else if(cmpOn)cmpGo();else if(cur>=0){if(auto())playSound();else if(!vid.src||vid.muted===false)loadLoop();else{const p=vid.play();if(p)p.catch(()=>{})}}
 }).observe(zone);
-/* caso Balay: el mismo plano con y sin gatos, con una barra para comparar */
+/* caso Balay: el mismo plano con y sin gatos. El comparador se ve en el propio monitor mientras se lee el caso */
+const caseEl=$('#making'),cmpv=$('#cmpv'),cmpB=cmpv.querySelector('.cb'),cmpA=cmpv.querySelector('.ca');
+let cmpOn=false,lastCh=0,cmpSeen=false,cmpHint=()=>{};
+const cmpBoth=f=>[cmpB,cmpA].forEach(f),cmpGo=()=>cmpBoth(v=>{const p=v.play();if(p)p.catch(()=>{})}),cmpPause=()=>cmpBoth(v=>v.pause());
 {
-  const box=$('#cmp .cmp-v'),rg=box.querySelector('input'),vb=box.querySelector('.cb'),va=box.querySelector('.ca');
-  let drag=false,touched=false,seen=false,tw=0;
+  const box=cmpv,rg=box.querySelector('input');
+  let drag=false,touched=false,tw=0;
   const set=p=>{p=clamp(p,0,100);box.style.setProperty('--pos',p.toFixed(2)+'%');rg.value=Math.round(p);box.classList.toggle('lo',p<16);box.classList.toggle('hi',p>84)};
-  const at=e=>{const r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+  /* el monitor está girado en 3D: la posición se toma en las coordenadas de la propia pantalla */
+  const at=e=>{if(e.target===box&&box.offsetWidth)set(e.offsetX/box.offsetWidth*100);else{const r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}};
   box.addEventListener('pointerdown',e=>{if(e.button)return;drag=touched=true;cancelAnimationFrame(tw);try{box.setPointerCapture(e.pointerId)}catch(_){ }at(e)});
   box.addEventListener('pointermove',e=>{if(drag)at(e)});
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>box.addEventListener(n,()=>{drag=false}));
   rg.addEventListener('input',()=>{touched=true;cancelAnimationFrame(tw);set(+rg.value)});
-  const both=f=>[vb,va].forEach(f),go=()=>both(v=>{const p=v.play();if(p)p.catch(()=>{})});
-  vb.addEventListener('ended',()=>{both(v=>{try{v.currentTime=0}catch(_){ }});go()});
-  setInterval(()=>{if(vb.paused||vb.readyState<2||va.readyState<2)return;if(Math.abs(va.currentTime-vb.currentTime)>.07){try{va.currentTime=vb.currentTime}catch(_){ }}if(va.paused){const p=va.play();if(p)p.catch(()=>{})}},250);
+  cmpB.addEventListener('ended',()=>{cmpBoth(v=>{try{v.currentTime=0}catch(_){ }});if(cmpOn)cmpGo()});
+  setInterval(()=>{if(!cmpOn||cmpB.paused||cmpB.readyState<2||cmpA.readyState<2)return;if(Math.abs(cmpA.currentTime-cmpB.currentTime)>.07){try{cmpA.currentTime=cmpB.currentTime}catch(_){ }}if(cmpA.paused){const p=cmpA.play();if(p)p.catch(()=>{})}},250);
   /* la primera vez la barra se mueve sola un momento para que se vea que se puede arrastrar */
-  const hint=()=>{const t0=performance.now();const f=n=>{if(touched)return;const k=(n-t0)/2200;if(k>=1){set(50);return}set(50+Math.sin(k*Math.PI*2)*16*(1-k*.35));tw=requestAnimationFrame(f)};tw=requestAnimationFrame(f)};
-  new IntersectionObserver(es=>{
-    if(es[es.length-1].isIntersecting){go();if(!seen&&!RM){seen=true;setTimeout(hint,500)}}else both(v=>v.pause());
-  },{threshold:.3}).observe(box);
+  cmpHint=()=>{const t0=performance.now();const f=n=>{if(touched||!cmpOn)return;const k=(n-t0)/2200;if(k>=1){set(50);return}set(50+Math.sin(k*Math.PI*2)*16*(1-k*.35));tw=requestAnimationFrame(f)};tw=requestAnimationFrame(f)};
+  /* los dos vídeos se empiezan a cargar un poco antes de llegar al caso */
+  new IntersectionObserver((es,o)=>{if(es[es.length-1].isIntersecting){cmpBoth(v=>{v.preload='auto'});o.disconnect()}},{rootMargin:'900px 0px'}).observe(caseEl);
   set(50);
+}
+function cmpLabels(){lcdCh.textContent=T('CASO','CASE');lcdTitle.textContent=T('Con y sin gatos','With and without cats');lcdRole.textContent='Balay · '+T('arrastra la barra','drag the bar');lcdK.textContent='A/B';lcdT.textContent='';osdCh.textContent='A/B';osdName.textContent='BALAY'}
+function cmpEnter(){
+  if(cmpOn)return;if(sound)stopSound(true);clearTimeout(loadT);
+  if(cur>=0)lastCh=cur;cur=-1;cmpOn=true;full=false;port=false;
+  rows.forEach(r=>r.classList.remove('on'));caseEl.classList.add('on');
+  dev.classList.remove('full','live','port');dev.classList.add('cmpm');dev.dataset.wasPort='';view.classList.remove('pill');
+  const bw=W.find(w=>w.id==='balay');if(bw)root.style.setProperty('--c',bw.col);
+  ghost.textContent='';lcdBar.style.width='0';view.style.backgroundImage='url(p/balay-con.jpg)';
+  cmpLabels();flashOSD();
+  tune(110,true);cmpv.hidden=false;cmpGo();
+  const ok=()=>{if(cmpOn&&tuning)tuned()};
+  if(cmpB.readyState>=2)setTimeout(ok,0);else cmpB.addEventListener('loadeddata',ok,{once:true});
+  if(!cmpSeen&&!RM){cmpSeen=true;setTimeout(cmpHint,700)}
+}
+function cmpExit(){if(!cmpOn)return;cmpOn=false;cmpv.hidden=true;dev.classList.remove('cmpm');caseEl.classList.remove('on');cmpPause()}
+function goCase(){
+  const b=caseEl.getBoundingClientRect();let y=scrollY+b.top+Math.min(b.height*.4,vh*.3)-spyY();
+  if(cur>=0&&!rows[cur].hidden&&rows[cur].getBoundingClientRect().top<b.top)y-=rows[cur].querySelector('.row-b').offsetHeight;
+  lockUntil=performance.now()+1100;cmpEnter();
+  scrollTo({top:y,behavior:RM?'auto':'smooth'});
 }
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
-/* laboratorio: pared de pantallas */
-const wall=$('#wall');
-const LIM={vid:4,fic:4,exp:6};
-const labCell=(w,i,big,hid)=>'<figure class="cell'+(big?' big':'')+'" data-i="'+i+'"'+(hid?' hidden':'')+'><button class="ms" type="button" style="background-image:url(p/'+w.id+'.jpg)" aria-label="'+A('Ver '+w.t+' con sonido')+'" data-en-aria-label="'+A('Watch '+E(w,'t')+' with sound')+'"><video muted loop playsinline preload="none"></video><span class="glass"></span><span class="go"><span class="gi">▶</span> <span class="gt">Con sonido</span></span></button><button class="xl" type="button" aria-label="'+A('Ver '+w.t+' en grande')+'" data-en-aria-label="'+A('View '+E(w,'t')+' large')+'">'+XL+'<span data-en="Enlarge">Ampliar</span></button><figcaption class="cap"><i></i><b'+Dx(w,'t')+'>'+w.t+'</b><em>'+w.d+'</em><p'+D(E(w,'k')+'. '+E(w,'n'))+'>'+w.k+'. '+w.n+'</p></figcaption></figure>';
-const MORE='<div class="cell more"><h3 data-en="The latest, on Instagram">Lo último, en Instagram</h3><p data-en="The newest tests show up there first.">Las pruebas más recientes salen primero ahí.</p><a class="btn" href="https://www.instagram.com/pakpaxtor/" target="_blank" rel="noopener">Instagram @pakpaxtor ↗</a></div>';
-wall.innerHTML=GROUPS.map(([g,t,p,te,pe])=>{
-  const it=LAB.map((w,i)=>[w,i]).filter(x=>x[0].g===g),n=it.length,two=g==='fic'||(g==='vid'&&n%2===0),tri=two&&n%2===1&&n>=5;
-  const head='<div class="grp-h"><h3'+D(te)+'>'+t+'</h3><p'+D(pe)+'>'+p+'</p><span class="mono"'+D(pad(n)+' pieces')+'>'+pad(n)+' piezas</span></div>';
-  if(g==='exp'){
-    /* cada serie: su cabecera y sus piezas; la cabecera ocupa lo que dejan libre las piezas */
-    let k=0,hid=0;
-    const subs=SUBS.map(([key,st,sp,ste,spe])=>{
-      const xs=it.filter(x=>x[0].s===key),m=xs.length;if(!m)return '';
-      const quad=m>1&&m%3===1,span=m===1?3:m%3===2?2:6,h=k>=SUBLIM;k++;if(h)hid++;
-      return '<div class="wall sub'+(m===1||quad?' one':'')+'"'+(h?' hidden':'')+'><div class="subh s'+span+'"><span class="mono">'+pad(k)+'</span><h4'+D(ste)+'>'+st+'</h4><p'+D(spe)+'>'+sp+'</p></div>'+xs.map(x=>labCell(x[0],x[1],false,false)).join('')+'</div>';
-    }).join('');
-    return '<div class="grp">'+head+subs+'<div class="wall sub">'+MORE+'</div>'+(hid?'<button class="btn morebtn" type="button"'+D('Show '+hid+' more series ↓')+'>Ver '+hid+' series más ↓</button>':'')+'</div>';
-  }
-  return '<div class="grp">'+head+'<div class="wall'+(two?' two':'')+(tri?' tri':'')+'">'+it.map((x,k)=>labCell(x[0],x[1],g==='vid'&&!two&&k===0,k>=LIM[g])).join('')+'</div>'+(n>LIM[g]?'<button class="btn morebtn" type="button"'+D('Show '+(n-LIM[g])+' more ↓')+'>Ver '+(n-LIM[g])+' más ↓</button>':'')+'</div>';
-}).join('');
-wall.style.setProperty('--mspan',6);
-const cells=[];$$('#wall .cell[data-i]').forEach(c=>cells[+c.dataset.i]=c);let labLive=-1;
-$$('.morebtn').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.cell[hidden],.wall[hidden]').forEach(c=>c.hidden=false);b.remove()});
-function labLoop(c){const v=c.querySelector('video'),w=LAB[+c.dataset.i];if(c.classList.contains('live'))return;if(!v.src||v.src.indexOf('-loop')<0){v.muted=true;v.loop=true;v.src='v/'+w.id+'-loop.mp4'}const p=v.play();if(p)p.catch(()=>{})}
-function labStop(){if(labLive<0)return;const c=cells[labLive],v=c.querySelector('video');labLive=-1;c.classList.remove('live');c.querySelector('.gi').textContent='▶';c.querySelector('.gt').textContent=T('Con sonido','With sound');v.pause();v.removeAttribute('src');v.load();if(c.classList.contains('on'))labLoop(c)}
-function labPlay(i){const c=cells[i],v=c.querySelector('video'),w=LAB[i];if(labLive===i){wantSound=false;labStop();return}labStop();if(sound)stopSound();wantSound=true;audio();labLive=i;c.classList.add('live');c.querySelector('.gi').textContent='■';c.querySelector('.gt').textContent=T('Parar','Stop');v.loop=false;v.muted=false;v.src='v/'+w.id+'.mp4';const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
-cells.forEach((c,i)=>{c.querySelector('.xl').onclick=()=>{const v=c.querySelector('video');openCine(LAB[i],labLive===i?v.currentTime:0,Tw(LAB[i],'k'))};c.querySelector('.ms').onclick=()=>labPlay(i);c.querySelector('video').addEventListener('ended',()=>{if(labLive===i)labStop()})});
-const labIO=new IntersectionObserver(es=>es.forEach(x=>{const c=x.target,i=+c.dataset.i;c.classList.toggle('on',x.isIntersecting);if(x.isIntersecting)labLoop(c);else{if(labLive===i)labStop();c.querySelector('video').pause()}}),{threshold:.25});
-cells.forEach(c=>labIO.observe(c));
 
 /* las capturas de AI Suite Pro se mueven un poco con el scroll */
 const shots=$('#shots');
@@ -1359,7 +1402,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
   const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;
   e.preventDefault();
-  const y=id==='top'?0:id==='programacion'?hero.offsetHeight:el.getBoundingClientRect().top+scrollY-(id==='contacto'?0:10);
+  const y=id==='top'?0:id==='programacion'?hero.offsetHeight:el.getBoundingClientRect().top+scrollY-(id==='contacto'?0:(id==='laboratorio'||id==='making')&&mob&&!land?bandH-24:10);
   scrollTo({top:y,behavior:RM?'auto':'smooth'});
 });
 
@@ -1370,7 +1413,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 const cine=$('#cine'),cineV=$('#cineV'),cineFs=$('#cineFs');let cineFrom=null;
 function openCine(w,at,sub){
   cineFrom=document.activeElement;
-  if(sound)stopSound();labStop();rested=true;
+  if(sound)stopSound();rested=true;
   $('#cineT').textContent=w.id&&EN[w.id]?Tw(w,'t'):w.t;$('#cineC').textContent=sub||'';
   cine.hidden=false;document.documentElement.classList.add('cine-on');
   cineV.poster='p/'+w.id+'.jpg';cineV.muted=false;cineV.src='v/'+w.id+'.mp4';
@@ -1405,9 +1448,8 @@ function applyLang(){
   ['aria-label','alt','title'].forEach(a=>$$('[data-en-'+a+']').forEach(el=>{if(!el.hasAttribute('data-es-'+a))el.setAttribute('data-es-'+a,el.getAttribute(a)||'');el.setAttribute(a,el.getAttribute((LANG==='en'?'data-en-':'data-es-')+a))}));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'));
   $('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);
-  if(cur>=0){const w=W[cur];lcdK.textContent=kind(w);lcdTitle.textContent=Tw(w,'t');lcdRole.textContent=sub(w);osdName.textContent=(w.x?Tw(w,'t'):w.s).toUpperCase()}
+  if(cur>=0){const w=W[cur];lcdK.textContent=kind(w);lcdTitle.textContent=Tw(w,'t');lcdRole.textContent=sub(w);osdName.textContent=(w.x?Tw(w,'t'):w.s).toUpperCase()}else if(cmpOn)cmpLabels();
   labels();
-  cells.forEach((c,i)=>{c.querySelector('.gt').textContent=labLive===i?T('Parar','Stop'):T('Con sonido','With sound')});
   layout();
 }
 const burger=$('#burger'),navOpen=o=>{root.classList.toggle('nav-open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
