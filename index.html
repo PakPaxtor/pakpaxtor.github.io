@@ -14,9 +14,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23060607'/%3E%3Cpath d='M20 50V14h15c8 0 13 4.600 13 12s-5 12-13 12h-6v12zm9-19.500h5c3 0 4.800-1.600 4.800-4.500S37 21.500 34 21.500h-5z' fill='%23f4f4f1'/%3E%3C/svg%3E">
 <meta property="og:description" content="Publicidad, videoclips y ficción con IA, por Pak Paxtor, film developer.">
 <title>Paxtor Studio · Publicidad y cine con IA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* tipografías servidas desde la propia web (sin llamadas a Google Fonts) */
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/geist-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/geist-mono-latin-500-normal.woff2) format("woff2")}
 /* VOICE: estudio boutique. Frases cortas y seguras, sin adornos ni explicaciones; el trabajo habla.
    IDEA: cartel de cine sobre negro. Titulares enormes en mayúsculas condensadas y un monitor de panel fino cuya imagen tiñe la página de luz: el único color lo ponen las piezas.
    PICTURE: una sala de etalonaje a oscuras: un panel de referencia encendido, su luz derramándose por la pared, rótulos blancos de cartel.
@@ -892,7 +896,7 @@ html.cine-on{overflow:hidden}
     <a class="btn" href="https://x.com/pak_paxtor" target="_blank" rel="noopener">X @pak_paxtor ↗</a>
     <a class="btn" href="https://aisuitepremiere.com" target="_blank" rel="noopener">AI Suite Pro ↗</a>
   </div>
-  <div class="foot mono"><span>© 2026 Paxtor Studio</span><span data-en="Advertising and film with AI">Publicidad y cine con IA</span><a href="#top" style="text-decoration:none" data-en="Back to top ↑">Volver arriba ↑</a></div>
+  <div class="foot mono"><span>© 2026 Paxtor Studio</span><span data-en="Images and video generated or edited with AI">Imágenes y vídeos generados o tratados con IA</span><a href="legal.html" data-en="Legal notice · Privacy · Cookies">Aviso legal · Privacidad · Cookies</a><a href="#top" style="text-decoration:none" data-en="Back to top ↑">Volver arriba ↑</a></div>
 </section>
 </main>
 <div class="cine" id="cine" hidden role="dialog" aria-modal="true" aria-label="Vídeo en grande" data-en-aria-label="Large video">
@@ -931,7 +935,7 @@ const LAB=[
  {g:'fic',id:'scrapguts',t:'Scrapguts',k:'Claymation',d:'1:06',n:'Plastilina, ciencia y caos desde el basurero interdimensional.'},
  {g:'exp',id:'preguntas',t:'16 Questions, No Scripted Answers',k:'Conversación con el modelo',d:'6:30',n:'Dieciséis preguntas a Seedance sin escribirle la respuesta: lo que se ve es lo que contestó.'},
  {g:'exp',id:'dopamina',t:'Dopamina',k:'Cambio de mundo',d:'0:26',n:'Un personaje pasa de un prado de plastilina a un callejón de neón sin cortar el plano.'},
- {g:'exp',id:'futbol',t:'Motion Recast · Fútbol',k:'Motion transfer',d:'0:22',n:'Una jugada real pasada a maqueta 3D de cajas y vuelta a rodar con una cámara que orbita entre los jugadores.'},
+ {g:'exp',id:'futbol',t:'Motion Recast · Fútbol',k:'Motion transfer',d:'0:22',n:'Una jugada real pasada a maqueta 3D de cajas y generada de nuevo con IA, con una cámara que orbita entre los jugadores.'},
  {g:'exp',id:'coche',t:'Motion Recast · Carretera',k:'Motion transfer',d:'0:18',n:'Una maqueta 3D marca la cámara y el movimiento del plano final. La maqueta va en la esquina.'},
  {g:'exp',id:'kenzo',t:'Motion Recast · Kenzo',k:'Motion transfer',d:'0:42',n:'La interpretación de un anuncio pasada a un personaje propio. Original a la izquierda.'},
  {g:'exp',id:'giant',t:'Giant Village',k:'Prueba de escala',d:'0:30',n:'Un paseo por encima de un gigante dormido.'},
@@ -966,7 +970,7 @@ const EN={
  shane:{t:'Noir in Málaga',k:'Thriller · scene',n:'A film noir night between the harbour and the rooftops, Shane Black style.'},
  scrapguts:{n:'Clay, science and chaos from the interdimensional junkyard.'},
  preguntas:{k:'Talking to the model',n:'Sixteen questions put to Seedance with no answer written for it: what you see is what it replied.'},
- futbol:{t:'Motion Recast · Football',n:'A real play turned into a 3D mock-up of boxes and shot again with a camera orbiting between the players.'},
+ futbol:{t:'Motion Recast · Football',n:'A real play turned into a 3D mock-up of boxes and generated again with AI, with a camera orbiting between the players.'},
  pov:{t:'First-person dreams',k:'Point of view',n:'A dream seen from the inside: your hands, a meadow and a glass fox.'},
  dopamina:{k:'World switch',n:'A character goes from a clay meadow to a neon alley without a cut.'},
  coche:{t:'Motion Recast · Road',n:'A 3D mock-up sets the camera and the movement of the final shot. The mock-up sits in the corner.'},
