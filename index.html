@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Paxtor Studio: publicidad, videoclips y ficción con IA, por Pak Paxtor, film developer.">
-<meta property="og:title" content="Paxtor Studio">
+<meta property="og:title" content="Paxtor Studio · Publicidad y cine con IA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pakpaxtor.github.io/">
+<meta property="og:image" content="https://pakpaxtor.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23060607'/%3E%3Cpath d='M20 50V14h15c8 0 13 4.600 13 12s-5 12-13 12h-6v12zm9-19.500h5c3 0 4.800-1.600 4.800-4.500S37 21.500 34 21.500h-5z' fill='%23f4f4f1'/%3E%3C/svg%3E">
 <meta property="og:description" content="Publicidad, videoclips y ficción con IA, por Pak Paxtor, film developer.">
-<title>Paxtor Studio</title>
+<title>Paxtor Studio · Publicidad y cine con IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -136,8 +143,11 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
 .row-b>div{overflow:hidden}
 .row-b .in{padding:0 0 1.5rem 3.8rem;max-width:36rem}
 .row-b p{color:#b4b4b8;font-size:.98rem}
-.row-b .cr{margin-top:.6rem;font:500 .7rem/1.6 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.row-b .cr span{color:var(--mut)}
+.row-b .crg{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.8rem 1.9rem}
+.row-b .crg div{font:500 .8rem/1.35 "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.row-b .crg span{display:block;font-size:.62rem;letter-spacing:.1em;color:var(--mut);margin-bottom:.2rem}
+.row-b .crg .cz,.row .tt em b,.credits .cz{color:var(--red)}
+.row .tt em b{font-weight:inherit}
 .snd{margin-top:1rem;display:inline-flex;align-items:center;gap:.55rem;padding:.62rem 1rem .62rem .8rem;border-radius:99px;background:var(--hot);color:var(--onhot);font:500 .72rem "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
 .snd:hover{background:var(--ink);color:var(--bg)}
 .snd i{font-style:normal;font-size:.8rem}
@@ -771,10 +781,11 @@ html.cine-on{overflow:hidden}
   </div>
   <div class="credits rv">
     <div data-en="&lt;span>The studio's role&lt;/span>AI consulting in pre-production and generation of the cats"><span>Papel del estudio</span>Consultoría de IA en preproducción y generación de los gatos</div>
-    <div><span data-en="Agency">Agencia</span>Sra. Rushmore</div>
-    <div><span data-en="Production">Producción</span>Attic Films</div>
+    <div><span data-en="Client">Cliente</span>Balay</div>
+    <div class="cz"><span data-en="Agency">Agencia</span>Sra. Rushmore</div>
+    <div class="cz"><span data-en="Production">Producción</span>Attic Films</div>
     <div><span data-en="Director">Dirección</span>César Conti</div>
-    <div><span data-en="Compositing and post">Integración y post</span>Sinedie</div>
+    <div class="cz"><span data-en="Compositing and post">Integración y post</span>Sinedie</div>
   </div>
 </section>
 
@@ -842,7 +853,7 @@ html.cine-on{overflow:hidden}
     <p class="eyebrow" data-en="Brands">Marcas</p>
     <p class="bw" id="bw"></p>
     <p class="eyebrow" style="margin-top:2.4rem" data-en="With agencies and production companies">Con agencias y productoras</p>
-    <p class="bw sm"><span>Havas<i>/</i></span> <span>Sra. Rushmore<i>/</i></span> <span>PS21<i>/</i></span> <span>ProudMary<i>/</i></span> <span>Attic Films<i>/</i></span> <span>Bosalay<i>/</i></span> <span>Be Sweet Films<i>/</i></span> <span>Sinedie<i>/</i></span> <span>Muscle Beach</span></p>
+    <p class="bw sm"><span>Havas<i>/</i></span> <span>Sra. Rushmore<i>/</i></span> <span>PS21<i>/</i></span> <span>ProudMary<i>/</i></span> <span>Mito AI Films<i>/</i></span> <span>Attic Films<i>/</i></span> <span>Bosalay<i>/</i></span> <span>Be Sweet Films<i>/</i></span> <span>Sinedie<i>/</i></span> <span>Muscle Beach</span></p>
   </div>
 </section>
 
@@ -897,14 +908,14 @@ html.cine-on{overflow:hidden}
 const XL='<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9.5 2H14v4.5M6.5 14H2V9.5M14 2 9 7M2 14l5-5"/></svg>';
 const W=[
  {id:'reel',h:1,col:'#e0b23a',s:'Reel',c:'Paxtor Studio',t:'Reel AI',k:'Reel',r:'Paxtor Studio',d:'0:54',n:'Menos de un minuto con lo mejor del estudio.'},
- {id:'clasico',y:'2026',col:'#7fa650',s:'El Clásico',c:'Con Mito',t:'El Clásico',k:'Spot',r:'Generación con IA',d:'0:36',n:'El Clásico del 25 de octubre de 2026 contado como un western: sheriff, forastero y duelo al sol antes del partido.'},
- {id:'balay',y:'2026',col:'#5d8fd0',s:'Balay',c:'Balay × Sra. Rushmore',t:'No te rayes, que no se raya',k:'Spot',r:'Consultoría de IA y generación',cr:[['Agencia','Sra. Rushmore'],['Producción','Attic Films'],['Dirección','César Conti'],['Post','Sinedie']],d:'0:20',n:'Producción híbrida. Los gatos están generados con Kling e integrados sobre rodaje real. Premio FAADA en Publifestival 2026. Más abajo está el paso a paso.'},
+ {id:'clasico',y:'2026',col:'#7fa650',s:'El Clásico',c:'Pak Paxtor × Mito AI Films',t:'El Clásico',k:'Spot',r:'Generación con IA',d:'0:36',n:'El Clásico del 25 de octubre de 2026 contado como un western: sheriff, forastero y duelo al sol antes del partido.'},
+ {id:'balay',y:'2026',col:'#5d8fd0',s:'Balay',c:'Balay × Sra. Rushmore',t:'No te rayes, que no se raya',k:'Spot',r:'Consultoría de IA y generación',cr:[['Cliente','Balay'],['Agencia','Sra. Rushmore'],['Producción','Attic Films'],['Dirección','César Conti'],['Post','Sinedie']],d:'0:20',n:'Producción híbrida. Los gatos están generados con Kling e integrados sobre rodaje real. Premio FAADA en Publifestival 2026. Más abajo está el paso a paso.'},
  {cr:[['Cliente','Izertis'],['Agencia','ProudMary'],['Producción','Sinedie']],id:'trustai',y:'2026',col:'#d9903a',s:'Izertis',c:'Izertis × ProudMary',t:'Trust AI',k:'3 spots',r:'Dirección creativa e IA',d:'0:49',n:'La campaña del astronauta, hecha con Sinedie para ProudMary Agency, en tres piezas seguidas: llega a casa a tiempo de soplar las velas, baja a la playa con su sombrilla y se asoma a la pista del barrio.'},
- {id:'verisure',y:'2026',col:'#b58ad0',s:'Verisure',c:'Campaña',t:'Verisure',k:'Spot',r:'Generación con IA',d:'0:57',n:'Un spot en blanco y negro, a la manera del cine mudo, con sus rótulos entre plano y plano.'},
- {id:'ing',y:'2025',col:'#10b3a8',s:'ING',c:'ING × Sra. Rushmore',t:'Un pasito por delante',k:'Spot',r:'Lead AI Artist',cr:[['Agencia','Sra. Rushmore'],['Producción','Bosalay'],['Dirección','Tomás Peña'],['Post','Serena']],d:'0:20',n:'Todos los planos de IA del spot, con prompting en JSON para ultrarrealismo: de textura VHS a look de cine.'},
- {id:'kfc',y:'2025',col:'#d2560a',s:'KFC',c:'KFC × PS21',t:'La Chingona',k:'Spot',r:'Lead AI Artist',cr:[['Agencia','PS21'],['Producción','Muscle Beach'],['Sonido','La Panadería']],d:'0:20',n:'Loops perfectos con Hailuo Minimax y encuadre exacto a base de prompting.'},
+ {id:'verisure',y:'2026',col:'#b58ad0',s:'Verisure',c:'Verisure',t:'Verisure',k:'Spot',r:'Generación con IA',cr:[['Cliente','Verisure']],d:'0:57',n:'Un spot en blanco y negro, a la manera del cine mudo, con sus rótulos entre plano y plano.'},
+ {id:'ing',y:'2025',col:'#10b3a8',s:'ING',c:'ING × Sra. Rushmore',t:'Un pasito por delante',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','ING'],['Agencia','Sra. Rushmore'],['Producción','Bosalay'],['Dirección','Tomás Peña'],['Post','Serena']],d:'0:20',n:'Todos los planos de IA del spot, con prompting en JSON para ultrarrealismo: de textura VHS a look de cine.'},
+ {id:'kfc',y:'2025',col:'#d2560a',s:'KFC',c:'KFC × PS21',t:'La Chingona',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','KFC'],['Agencia','PS21'],['Producción','Muscle Beach'],['Sonido','La Panadería']],d:'0:20',n:'Loops perfectos con Hailuo Minimax y encuadre exacto a base de prompting.'},
  {id:'atleti',y:'2025',col:'#2a47d8',s:'Atlético de Madrid',c:'Atlético de Madrid × Havas',t:'Space Supporters Club',k:'Spot',r:'Dirección creativa y técnica',cr:[['Cliente','Atlético de Madrid'],['Agencia','Havas Creative']],d:'1:00',n:'Generación completa con IA: música original, efectos de sonido, animación y montaje.'},
- {id:'silver',y:'2025',col:'#b9b2a6',s:'Magnum',c:'TwoJeys × Magnum',t:'Silver Pleasure',k:'Spot',r:'Lead AI Artist',cr:[['Marcas','Magnum y TwoJeys'],['Producción','Be Sweet Films'],['Dirección','Tomás Peña'],['Post','Muscle Beach']],d:'1:20',n:'VFX con IA (Runway, Veo 2, Seedance) sobre rodaje real: fuego, choque de trenes, transformaciones y los conejos cartoon. Siete shortlists en Berlin Commercial 2025, VFX/Animation entre ellas.'}
+ {id:'silver',y:'2025',col:'#b9b2a6',s:'Magnum',c:'TwoJeys × Magnum',t:'Silver Pleasure',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','Magnum y TwoJeys'],['Agencia','Havas Play'],['Producción','Be Sweet Films'],['Dirección','Tomás Peña'],['Post','Muscle Beach']],d:'1:20',n:'VFX con IA (Runway, Veo 2, Seedance) sobre rodaje real: fuego, choque de trenes, transformaciones y los conejos cartoon. Siete shortlists en Berlin Commercial 2025, VFX/Animation entre ellas.'}
 ];
 const LAB=[
  {g:'vid',id:'neck',t:'Neck Brace',k:'Videoclip · Hazard Squad',d:'2:08',n:'El videoclip completo del universo Ánima.'},
@@ -918,13 +929,16 @@ const LAB=[
  {g:'fic',id:'actionpak',t:'Action Pak',k:'Acción',d:'1:01',n:'Una película de acción entera con Pak de protagonista.'},
  {g:'fic',id:'shane',t:'Noir en Málaga',k:'Thriller · escena',d:'1:32',n:'Una noche de cine negro entre el puerto y las azoteas, a lo Shane Black.'},
  {g:'fic',id:'scrapguts',t:'Scrapguts',k:'Claymation',d:'1:06',n:'Plastilina, ciencia y caos desde el basurero interdimensional.'},
+ {g:'exp',id:'preguntas',t:'16 Questions, No Scripted Answers',k:'Conversación con el modelo',d:'6:30',n:'Dieciséis preguntas a Seedance sin escribirle la respuesta: lo que se ve es lo que contestó.'},
  {g:'exp',id:'dopamina',t:'Dopamina',k:'Cambio de mundo',d:'0:26',n:'Un personaje pasa de un prado de plastilina a un callejón de neón sin cortar el plano.'},
+ {g:'exp',id:'futbol',t:'Motion Recast · Fútbol',k:'Motion transfer',d:'0:22',n:'Una jugada real pasada a maqueta 3D de cajas y vuelta a rodar con una cámara que orbita entre los jugadores.'},
  {g:'exp',id:'coche',t:'Motion Recast · Carretera',k:'Motion transfer',d:'0:18',n:'Una maqueta 3D marca la cámara y el movimiento del plano final. La maqueta va en la esquina.'},
  {g:'exp',id:'kenzo',t:'Motion Recast · Kenzo',k:'Motion transfer',d:'0:42',n:'La interpretación de un anuncio pasada a un personaje propio. Original a la izquierda.'},
  {g:'exp',id:'giant',t:'Giant Village',k:'Prueba de escala',d:'0:30',n:'Un paseo por encima de un gigante dormido.'},
  {g:'exp',id:'spider',t:'Spider Interview',k:'Criatura',d:'0:30',n:'Una entrevista en el banco de un parque con alguien hecho de arañas.'},
  {g:'exp',id:'vlog',t:'Vlog',k:'Personaje',d:'0:36',n:'Un vlog por la calle que se va torciendo.'},
  {g:'exp',id:'furia',t:'La furia',k:'Personaje',d:'0:25',n:'Un personaje que te habla a la cara en un parking.'},
+ {g:'exp',id:'pov',t:'Sueños en primera persona',k:'Punto de vista',d:'0:59',n:'Un sueño visto desde dentro: tus manos, un prado y un zorro de cristal.'},
  {g:'exp',id:'malagavice',t:'Málaga Vice',k:'Prueba de look',d:'0:45',n:'Descapotable, noche y carretera de costa.'},
  {g:'exp',id:'boxpak',t:'Box Pak',k:'Acción',d:'0:38',n:'Un combate de boxeo con Pak dentro del ring.'}
 ];
@@ -935,7 +949,7 @@ const EN={
  clasico:{r:'AI generation',n:'El Clásico of 25 October 2026 told as a western: a sheriff, a stranger and a duel in the sun before kick-off.'},
  balay:{r:'AI consulting and generation',n:'Hybrid production. The cats are generated with Kling and composited over live action. FAADA Award at Publifestival 2026. The step-by-step is further down.'},
  trustai:{r:'Creative direction and AI',n:'The astronaut campaign, made with Sinedie for ProudMary Agency, as three pieces in a row: he gets home in time to blow out the candles, heads to the beach with his parasol and drops by the neighbourhood court.'},
- verisure:{c:'Campaign',r:'AI generation',n:'A black-and-white spot in the manner of silent film, with title cards between shots.'},
+ verisure:{r:'AI generation',n:'A black-and-white spot in the manner of silent film, with title cards between shots.'},
  ing:{n:'Every AI shot in the spot, with JSON prompting for ultra-realism: from VHS texture to a cinema look.'},
  kfc:{n:'Perfect loops with Hailuo Minimax and exact framing through prompting.'},
  atleti:{r:'Creative and technical direction',n:'Generated entirely with AI: original music, sound effects, animation and edit.'},
@@ -951,6 +965,9 @@ const EN={
  actionpak:{k:'Action',n:'A whole action film starring Pak.'},
  shane:{t:'Noir in Málaga',k:'Thriller · scene',n:'A film noir night between the harbour and the rooftops, Shane Black style.'},
  scrapguts:{n:'Clay, science and chaos from the interdimensional junkyard.'},
+ preguntas:{k:'Talking to the model',n:'Sixteen questions put to Seedance with no answer written for it: what you see is what it replied.'},
+ futbol:{t:'Motion Recast · Football',n:'A real play turned into a 3D mock-up of boxes and shot again with a camera orbiting between the players.'},
+ pov:{t:'First-person dreams',k:'Point of view',n:'A dream seen from the inside: your hands, a meadow and a glass fox.'},
  dopamina:{k:'World switch',n:'A character goes from a clay meadow to a neon alley without a cut.'},
  coche:{t:'Motion Recast · Road',n:'A 3D mock-up sets the camera and the movement of the final shot. The mock-up sits in the corner.'},
  kenzo:{n:'The performance from an ad, transferred to an original character. Original on the left.'},
@@ -962,6 +979,8 @@ const EN={
  boxpak:{k:'Action',n:'A boxing match with Pak inside the ring.'}
 };
 const CRL={Agencia:'Agency','Producción':'Production','Dirección':'Director',Cliente:'Client',Sonido:'Sound',Marcas:'Brands'};
+/* en rojo: agencia, productora y postproducción */
+const HOT={Agencia:1,'Producción':1,Post:1};
 let LANG='';try{LANG=localStorage.getItem('paxtor-lang')||''}catch(_){}
 if(LANG!=='es'&&LANG!=='en')LANG=/^(es|ca|gl|eu)\b/i.test(navigator.language||'es')?'es':'en';
 const T=(es,en)=>LANG==='en'?en:es;
@@ -971,7 +990,15 @@ const E=(w,k)=>{const e=EN[w.id];return e&&e[k]!=null?e[k]:w[k]};
 const Dx=(w,k)=>E(w,k)!==w[k]?D(E(w,k)):'';
 const Tw=(w,k)=>LANG==='en'?E(w,k):w[k];
 const yr=w=>w.y?' · '+w.y:'';
-const crH=(w,en)=>'<span>'+(en?'Role':'Rol')+'</span> '+(en?E(w,'r'):w.r)+(w.cr?w.cr.map(c=>' · <span>'+(en?CRL[c[0]]||c[0]:c[0])+'</span> '+(en?c[1].replace(' y ',' and '):c[1])).join(''):'');
+const crV=(c,en)=>en?c[1].replace(' y ',' and '):c[1];
+const crH=(w,en)=>'<div><span>'+(en?'Role':'Rol')+'</span>'+(en?E(w,'r'):w.r)+'</div>'+(w.cr?w.cr.map(c=>'<div'+(HOT[c[0]]?' class="cz"':'')+'><span>'+(en?CRL[c[0]]||c[0]:c[0])+'</span>'+crV(c,en)+'</div>').join(''):'');
+/* línea de cabecera de cada anuncio: cliente · agencia · productora · año */
+const hd=(w,en)=>{const g=k=>(w.cr||[]).filter(c=>c[0]===k).map(c=>crV(c,en)),cl=g('Cliente'),hot=[...g('Agencia'),...g('Producción')];
+  return (cl.length?cl.join(' · '):(en?E(w,'c'):w.c))+hot.map(x=>' · <b>'+x+'</b>').join('')+yr(w)};
+/* la tele de la portada: detrás de los anuncios van, como canales, todas las piezas del laboratorio */
+const XC=['#c9627f','#6f8fe0','#4fb59a','#d9a03f','#9a7bd6'];
+LAB.forEach((l,i)=>W.push({id:l.id,x:1,g:l.g,col:XC[i%XC.length],s:l.t,c:l.k,t:l.t,k:l.k,r:'',d:l.d}));
+const sub=w=>w.x?Tw(w,'k'):Tw(w,'c'),kind=w=>w.h?'':w.x?'LAB':Tw(w,'k').toUpperCase();
 const BRANDS=['Magnum','Atlético de Madrid','KFC','ING','Taco Bell','Balay','Izertis','Verisure','Sincrolab','History Channel','BBVA','BBC','Amazon','Telefónica'];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -991,10 +1018,12 @@ const playKey=$('#playKey'),guide=$('#guide'),hero=$('.hero'),zone=$('.zone');
 for(let i=1;i<=7;i++){const d=document.createElement('div');d.className='slice';d.style.transform='translateZ('+(-i*2)+'px)';spin.insertBefore(d,spin.firstChild)}
 const gctx=glow.getContext('2d');let gN=0;
 /* programación */
-const ADS=W.filter(w=>!w.h).length,num=i=>W[i].h?'Reel':pad(W.slice(0,i+1).filter(w=>!w.h).length);
-guide.innerHTML=W.map((w,i)=>'<li class="row" data-i="'+i+'"'+(w.h?' hidden':'')+'><button class="row-h" type="button" aria-label="'+A(num(i)+' · '+w.s+' · '+w.t)+'"><span class="n">'+num(i)+'</span><span class="tt"><em'+D(E(w,'c')+yr(w))+'>'+w.c+yr(w)+'</em><strong'+Dx(w,'t')+'>'+w.t+'</strong></span><span class="m">'+w.k+'<br>'+w.d+'</span></button><div class="row-b"><div><div class="in">'+(w.n?'<p'+Dx(w,'n')+'>'+w.n+'</p>':'')+'<p class="cr"'+D(crH(w,1))+'>'+crH(w,0)+'</p><button class="snd" type="button"><i>▶</i><span>Ver con sonido</span></button><button class="xlr" type="button">'+XL+'<span data-en="View large">Ver en grande</span></button></div></div></div></li>').join('');
+const ADS=W.filter(w=>!w.h&&!w.x).length,num=i=>W[i].h?'Reel':pad(W.slice(0,i+1).filter(w=>!w.h&&!w.x).length);
+/* en la portada cada pieza es un canal (01 a N); en la lista de Publicidad se numeran solo los anuncios */
+const chl=i=>{const w=W[i];return spy()&&!w.h&&!w.x?num(i)+' / '+pad(ADS):'CH '+pad(i+1)+' / '+pad(W.length)};
+guide.innerHTML=W.map((w,i)=>'<li class="row" data-i="'+i+'"'+(w.h||w.x?' hidden':'')+'><button class="row-h" type="button" aria-label="'+A(num(i)+' · '+w.s+' · '+w.t)+'"><span class="n">'+num(i)+'</span><span class="tt"><em'+D(hd(w,1))+'>'+hd(w,0)+'</em><strong'+Dx(w,'t')+'>'+w.t+'</strong></span><span class="m">'+w.k+'<br>'+w.d+'</span></button><div class="row-b"><div><div class="in">'+(w.n?'<p'+Dx(w,'n')+'>'+w.n+'</p>':'')+'<div class="crg"'+D(crH(w,1))+'>'+crH(w,0)+'</div><button class="snd" type="button"><i>▶</i><span>Ver con sonido</span></button><button class="xlr" type="button">'+XL+'<span data-en="View large">Ver en grande</span></button></div></div></div></li>').join('');
 const rows=$$('.row'),heads=$$('.row-h');
-$('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);$('#statN').textContent=W.length+LAB.length;$('#statB').textContent=BRANDS.length;
+$('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);$('#statN').textContent=W.filter(w=>!w.x).length+LAB.length;$('#statB').textContent=BRANDS.length;
 $('#tr').innerHTML=[...BRANDS,...BRANDS].map(b=>'<span>'+b+'</span>').join('');$('#heroClients').innerHTML=BRANDS.map(b=>'<span>'+b+'</span>').join('');$('#bw').innerHTML=BRANDS.map((b,i)=>'<span>'+b+(i<BRANDS.length-1?'<i>/</i>':'')+'</span>').join(' ');
 
 let cur=-1,sound=false,lastUser=-1e9,lockUntil=0,loadT=0,port=false,mob=false,zoneOn=true,lastZap=0;
@@ -1032,7 +1061,7 @@ let full=false,modeT=0,chT=0;
 const wantFull=()=>spy()||(cur>=0&&!!W[cur].h);
 const isFull=w=>vid.getAttribute('src')==='v/'+w.id+'.mp4';
 function loadLoop(){
-  const w=W[cur];full=wantFull();dev.classList.toggle('full',full);if(!full)lcdT.textContent=w.d;
+  const w=W[cur];full=wantFull();dev.classList.toggle('full',full);if(!full)lcdT.textContent=w.d;lcdCh.textContent=osdCh.textContent=chl(cur);
   vid.style.opacity='0';vid.loop=!w.h;vid.muted=true;vid.src='v/'+w.id+(full?'.mp4':'-loop.mp4');
   const p=vid.play();if(p)p.catch(()=>{});
 }
@@ -1045,9 +1074,9 @@ function setCh(i,now){
   cur=i;const w=W[i];
   rows.forEach((r,j)=>r.classList.toggle('on',j===i));
   root.style.setProperty('--c',w.col);
-  if(!gctx.seeded){gctx.seeded=1;gctx.fillStyle=W[i].col;gctx.globalAlpha=.6;gctx.fillRect(0,0,32,18)}osdCh.textContent=w.h?'REEL':num(i)+' / '+pad(ADS);osdName.textContent=w.s.toUpperCase();flashOSD();
-  lcdCh.textContent=w.h?'REEL':num(i)+' / '+pad(ADS);chT=performance.now();lcdK.textContent=w.h?'':Tw(w,'k').toUpperCase();lcdT.textContent=w.d;
-  lcdTitle.textContent=Tw(w,'t');lcdRole.textContent=Tw(w,'c');ghost.textContent=w.h?'':num(i);
+  if(!gctx.seeded){gctx.seeded=1;gctx.fillStyle=W[i].col;gctx.globalAlpha=.6;gctx.fillRect(0,0,32,18)}osdCh.textContent=chl(i);osdName.textContent=(w.x?Tw(w,'t'):w.s).toUpperCase();flashOSD();
+  lcdCh.textContent=chl(i);chT=performance.now();lcdK.textContent=kind(w);lcdT.textContent=w.d;
+  lcdTitle.textContent=Tw(w,'t');lcdRole.textContent=sub(w);ghost.textContent=w.h||w.x?'':num(i);
   port=!!w.v&&!mob;dev.classList.toggle('port',port);view.classList.toggle('pill',!!w.v&&mob);
   view.style.backgroundImage=(w.v&&mob)?'none':'url(p/'+w.id+'.jpg)';blur.style.backgroundImage='url(p/'+w.id+'.jpg)';
   vid.style.opacity='0';burst(port||dev.dataset.wasPort?420:260);dev.dataset.wasPort=port?'1':'';
@@ -1072,7 +1101,7 @@ function stopSound(silent){
 const toggleSound=()=>sound?stopSound():playSound();
 
 const visible=()=>rows.map((r,i)=>r.hidden?-1:i).filter(i=>i>=0);
-const pool=()=>spy()?visible():W.map((w,i)=>i).filter(i=>W[i].h||!rows[i].hidden);
+const pool=()=>spy()?visible():W.map((w,i)=>i).filter(i=>W[i].h||W[i].x||!rows[i].hidden);
 function step(dir){const v=pool();if(!v.length)return cur;let k=v.indexOf(cur);if(k<0)k=dir>0?-1:0;return v[(k+dir+v.length)%v.length]}
 const spyY=()=>mob?bandH+(vh-bandH)*.4:vh*.5;
 const prog=()=>clamp(scrollY/(mob?Math.max(60,G.hero.y-G.dock.y):heroH*.92),0,1);
@@ -1088,8 +1117,8 @@ $('#chUp').onclick=()=>change(1);$('#chDn').onclick=()=>change(-1);
 playKey.onclick=toggleSound;
 heads.forEach((h,i)=>h.onclick=()=>{lastUser=performance.now();if(i===cur&&spy())toggleSound();else goRow(i)});
 rows.forEach((r,i)=>r.querySelector('.snd').onclick=e=>{e.stopPropagation();if(i!==cur)setCh(i,true);toggleSound()});
-rows.forEach((r,i)=>r.querySelector('.xlr').onclick=e=>{e.stopPropagation();const s=(i===cur&&isFull(W[i]))?vid.currentTime:0;if(i!==cur)setCh(i,true);openCine(W[i],s,Tw(W[i],'c'))});
-$('#bigKey').onclick=()=>{if(cur<0)return;openCine(W[cur],isFull(W[cur])?vid.currentTime:0,Tw(W[cur],'c'))};
+rows.forEach((r,i)=>r.querySelector('.xlr').onclick=e=>{e.stopPropagation();const s=(i===cur&&isFull(W[i]))?vid.currentTime:0;if(i!==cur)setCh(i,true);openCine(W[i],s,sub(W[i]))});
+$('#bigKey').onclick=()=>{if(cur<0)return;openCine(W[cur],isFull(W[cur])?vid.currentTime:0,sub(W[cur]))};
 addEventListener('keydown',e=>{
   if(!zoneOn||!cine.hidden||e.target.closest('input,textarea'))return;
   if(e.key==='ArrowRight'){e.preventDefault();change(1)}else if(e.key==='ArrowLeft'){e.preventDefault();change(-1)}
@@ -1097,7 +1126,7 @@ addEventListener('keydown',e=>{
 const chipsEl=$('#chips');if(chipsEl)chipsEl.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(!c)return;
   $$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));
-  rows.forEach((r,i)=>r.hidden=!!W[i].h||(!!c.dataset.k&&W[i].k!==c.dataset.k));
+  rows.forEach((r,i)=>r.hidden=!!W[i].h||!!W[i].x||(!!c.dataset.k&&W[i].k!==c.dataset.k));
   const v=visible();if(v.length&&!v.includes(cur)){if(spy())goRow(v[0]);else setCh(v[0],true)}
 });
 
@@ -1246,7 +1275,7 @@ function applyLang(){
   ['aria-label','alt','title'].forEach(a=>$$('[data-en-'+a+']').forEach(el=>{if(!el.hasAttribute('data-es-'+a))el.setAttribute('data-es-'+a,el.getAttribute(a)||'');el.setAttribute(a,el.getAttribute((LANG==='en'?'data-en-':'data-es-')+a))}));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG?'true':'false'));
   $('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);
-  if(cur>=0){const w=W[cur];lcdK.textContent=w.h?'':Tw(w,'k').toUpperCase();lcdTitle.textContent=Tw(w,'t');lcdRole.textContent=Tw(w,'c')}
+  if(cur>=0){const w=W[cur];lcdK.textContent=kind(w);lcdTitle.textContent=Tw(w,'t');lcdRole.textContent=sub(w);osdName.textContent=(w.x?Tw(w,'t'):w.s).toUpperCase()}
   labels();
   cells.forEach((c,i)=>{c.querySelector('.gt').textContent=labLive===i?T('Parar','Stop'):T('Con sonido','With sound')});
   layout();
