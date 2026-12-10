@@ -653,6 +653,20 @@ html.cine-on{overflow:hidden}
 .making .lead{max-width:44rem}
 .castp{max-width:46rem;margin-bottom:1.2rem;color:#b4b4b8;font-size:1.02rem}
 .castp b{color:var(--ink);font-weight:500}
+.cast+.castp{margin-top:clamp(1.6rem,3vw,2.6rem)}
+.cmp{margin:0 0 clamp(1.6rem,3vw,2.6rem);max-width:1120px;max-width:min(1120px,calc((100svh - 190px)*16/9));border-radius:14px;padding:7px 7px 0;background:#0a0a0b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.cmp-v{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;--pos:50%}
+.cmp-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmp-v .ca{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp-v .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#f4f4f1;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.cmp-v .bar i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#f4f4f1;color:#0a0a0b;display:grid;place-items:center;font:500 1.05rem/1 "Geist Mono",monospace;font-style:normal;letter-spacing:.05em;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.cmp-v .tag{position:absolute;top:.8rem;padding:.38rem .6rem;border-radius:4px;background:rgba(10,10,11,.72);color:#f4f4f1;font:500 .66rem "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;pointer-events:none;transition:opacity .2s}
+.cmp-v .tag.l{left:.8rem}.cmp-v .tag.r{right:.8rem}
+.cmp-v.lo .tag.l,.cmp-v.hi .tag.r{opacity:0}
+.cmp-v input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.cmp-v:has(input:focus-visible) .bar i{outline:2px solid var(--red);outline-offset:3px}
+.cmp figcaption{display:flex;align-items:center;gap:.6rem;padding:.7rem .3rem .75rem;font:400 .68rem "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#b4b4b8}
+.cmp figcaption i{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#f4f4f1}
 .cast{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,2.4rem);margin-bottom:clamp(1.6rem,3vw,2.6rem)}
 .cast figure{margin:0;border-radius:14px;padding:7px 7px 0;background:#0a0a0b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .cast .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -769,20 +783,17 @@ html.cine-on{overflow:hidden}
     <figure><div class="pair"><img src="img/balay-gato1-foto.jpg" alt="Foto de un gato naranja tumbado en una roca" data-en-alt="Photo of an orange cat lying on a rock" loading="lazy" width="1100" height="619"><img src="img/balay-gato1-referencias.jpg" alt="Hoja de referencias del gato naranja desde nueve ángulos" data-en-alt="Reference sheet of the orange cat from nine angles" loading="lazy" width="1100" height="614"></div><figcaption><i></i><span data-en="Cat 01 · from the family photo to the reference sheet">Gato 01 · de la foto de familia a la hoja de referencias</span></figcaption></figure>
     <figure><div class="pair"><img src="img/balay-gato2-foto.jpg" alt="Foto de un gato siamés subido a una encimera" data-en-alt="Photo of a Siamese cat standing on a worktop" loading="lazy" width="1100" height="619"><img src="img/balay-gato2-referencias.jpg" alt="Hoja de referencias del gato siamés desde nueve ángulos" data-en-alt="Reference sheet of the Siamese cat from nine angles" loading="lazy" width="1100" height="614"></div><figcaption><i></i><span data-en="Cat 02 · from the family photo to the reference sheet">Gato 02 · de la foto de familia a la hoja de referencias</span></figcaption></figure>
   </div>
-  <div class="cols">
-    <div class="step rv">
-      <figure class="mini"><div class="ms"><video muted loop playsinline preload="none" poster="p/balay-plates.jpg" src="v/balay-plates.mp4"></video><div class="glass" style="position:absolute;inset:0"></div></div><figcaption><i></i><b>02</b> <span data-en="Clean plate">Plate limpio</span></figcaption></figure>
-      <p data-en="Every shot is filmed with the set empty. It is the base everything else is composited on.">Se rueda cada plano con el decorado vacío. Es la base sobre la que se compone todo lo demás.</p>
+  <p class="castp rv" data-en="&lt;b>02 · With and without cats.&lt;/b> The actress does her take without a single cat on set: nobody has to talk twelve cats into sitting still. The cats are then generated with Kling from the reference sheets and composited in post over the live-action footage. Drag the bar to compare."><b>02 · Con y sin gatos.</b> La actriz hace su toma sin un solo gato en plató: nadie tiene que convencer a doce gatos de quedarse quietos. Después los gatos se generan con Kling a partir de las hojas de referencias y se integran en postproducción sobre el rodaje real. Arrastra la barra para comparar.</p>
+  <figure class="cmp rv" id="cmp">
+    <div class="cmp-v">
+      <video class="cb" muted playsinline preload="none" poster="p/balay-con.jpg" src="v/balay-con.mp4"></video>
+      <video class="ca" muted playsinline preload="none" poster="p/balay-sin.jpg" src="v/balay-sin.mp4"></video>
+      <span class="tag l" data-en="Live action">Rodaje</span><span class="tag r" data-en="With AI cats">Con gatos de IA</span>
+      <div class="bar" aria-hidden="true"><i>‹ ›</i></div>
+      <input type="range" min="0" max="100" step="1" value="50" aria-label="Comparar el plano sin gatos y con gatos" data-en-aria-label="Compare the shot without and with cats">
     </div>
-    <div class="step rv">
-      <figure class="mini"><div class="ms"><video muted loop playsinline preload="none" poster="p/balay-actriz.jpg" src="v/balay-actriz.mp4"></video><div class="glass" style="position:absolute;inset:0"></div></div><figcaption><i></i><b>03</b> <span data-en="With the actress">Con actriz</span></figcaption></figure>
-      <p data-en="The actress does her take without a single cat on set. Nobody has to talk twelve cats into sitting still.">La actriz hace su toma sin un solo gato en plató. Nadie tiene que convencer a doce gatos de quedarse quietos.</p>
-    </div>
-    <div class="step rv">
-      <figure class="mini"><div class="ms"><video muted loop playsinline preload="none" poster="p/balay-final.jpg" src="v/balay-final.mp4"></video><div class="glass" style="position:absolute;inset:0"></div></div><figcaption><i></i><b>04</b> <span data-en="Final, with AI cats">Final con gatos de IA</span></figcaption></figure>
-      <p data-en="The cats are generated with Kling from references and composited in post over the live-action footage.">Los gatos se generan con Kling a partir de referencias y se integran en postproducción sobre el rodaje real.</p>
-    </div>
-  </div>
+    <figcaption><i></i><span data-en="Left, what was shot · Right, the finished spot">A la izquierda, lo que se rodó · A la derecha, el spot final</span></figcaption>
+  </figure>
   <div class="credits rv">
     <div data-en="&lt;span>The studio's role&lt;/span>AI consulting in pre-production and generation of the cats"><span>Papel del estudio</span>Consultoría de IA en preproducción y generación de los gatos</div>
     <div><span data-en="Client">Cliente</span>Balay</div>
@@ -1030,7 +1041,7 @@ const rows=$$('.row'),heads=$$('.row-h');
 $('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);$('#statN').textContent=W.filter(w=>!w.x).length+LAB.length;$('#statB').textContent=BRANDS.length;
 $('#tr').innerHTML=[...BRANDS,...BRANDS].map(b=>'<span>'+b+'</span>').join('');$('#heroClients').innerHTML=BRANDS.map(b=>'<span>'+b+'</span>').join('');$('#bw').innerHTML=BRANDS.map((b,i)=>'<span>'+b+(i<BRANDS.length-1?'<i>/</i>':'')+'</span>').join(' ');
 
-let cur=-1,sound=false,lastUser=-1e9,lockUntil=0,loadT=0,port=false,mob=false,zoneOn=true,lastZap=0;
+let cur=-1,sound=false,wantSound=false,rested=false,lastUser=-1e9,lockUntil=0,loadT=0,port=false,mob=false,zoneOn=true,lastZap=0;
 let vw=0,vh=0,heroH=1,bandH=300,G={};const heroCopy=$('.hero-copy'),heroCl=$('.hero-clients');
 function layout(){
   vw=dock.clientWidth;vh=dock.clientHeight;heroH=hero.offsetHeight;mob=vw<900;
@@ -1070,11 +1081,13 @@ function loadLoop(){
   const p=vid.play();if(p)p.catch(()=>{});
 }
 vid.addEventListener('loadeddata',()=>{vid.style.opacity='1'});
-vid.addEventListener('ended',()=>{if(sound)stopSound()});
+/* con el sonido activado, al acabar un vídeo la tele pasa al canal siguiente, también con sonido */
+vid.addEventListener('ended',()=>{if(!sound)return;if(wantSound&&!spy()&&zoneOn){lastUser=performance.now();setCh(step(1),true)}else{rested=true;stopSound()}});
+const auto=()=>wantSound&&zoneOn&&!rested&&labLive<0&&cine.hidden,load=()=>auto()?playSound():loadLoop();
 
 function setCh(i,now){
   if(i===cur||i<0)return;
-  if(sound)stopSound(true);
+  if(sound)stopSound(true);rested=false;
   cur=i;const w=W[i];
   rows.forEach((r,j)=>r.classList.toggle('on',j===i));
   root.style.setProperty('--c',w.col);
@@ -1084,14 +1097,14 @@ function setCh(i,now){
   port=!!w.v&&!mob;dev.classList.toggle('port',port);view.classList.toggle('pill',!!w.v&&mob);
   view.style.backgroundImage=(w.v&&mob)?'none':'url(p/'+w.id+'.jpg)';blur.style.backgroundImage='url(p/'+w.id+'.jpg)';
   vid.style.opacity='0';burst(port||dev.dataset.wasPort?420:260);dev.dataset.wasPort=port?'1':'';
-  clearTimeout(loadT);loadT=setTimeout(loadLoop,now?0:150);
+  clearTimeout(loadT);loadT=setTimeout(load,now?0:150);
 }
 function labels(){
   playKey.querySelector('b').textContent=sound?'■':'▶';playKey.querySelector('span').textContent=sound?T('Parar','Stop'):T('Sonido','Sound');
   rows.forEach((r,j)=>{const on=sound&&j===cur;r.querySelector('.snd i').textContent=on?'■':'▶';r.querySelector('.snd span').textContent=on?T('Parar','Stop'):T('Ver con sonido','Watch with sound')});
 }
 function playSound(){
-  if(cur<0)return;if(typeof labStop==='function')labStop();clearTimeout(loadT);sound=true;lastUser=performance.now();
+  if(cur<0)return;if(typeof labStop==='function')labStop();clearTimeout(loadT);sound=wantSound=true;rested=false;lastUser=performance.now();
   const w=W[cur];vid.loop=false;vid.muted=false;if(!isFull(w))vid.src='v/'+w.id+'.mp4';
   const p=vid.play();if(p)p.catch(()=>{vid.muted=true;vid.play().catch(()=>{})});
   dev.classList.add('live');labels();burst(200);
@@ -1102,7 +1115,7 @@ function stopSound(silent){
   if(wantFull()&&isFull(W[cur])){full=true;dev.classList.add('full');vid.muted=true;vid.loop=!W[cur].h;const p=vid.play();if(p)p.catch(()=>{})}
   else{lcdBar.style.width='0';loadLoop()}
 }
-const toggleSound=()=>sound?stopSound():playSound();
+const toggleSound=()=>{if(sound){wantSound=false;stopSound()}else playSound()};
 
 const visible=()=>rows.map((r,i)=>r.hidden?-1:i).filter(i=>i>=0);
 const pool=()=>spy()?visible():W.map((w,i)=>i).filter(i=>W[i].h||W[i].x||!rows[i].hidden);
@@ -1175,7 +1188,7 @@ function frame(now){
     lastZap=now;if(cur>=0)setCh(step(1));
   }
   /* al entrar o salir de la lista cambia entre el bucle corto y el anuncio entero */
-  if(!sound&&cur>=0&&wantFull()!==full&&now>modeT){modeT=now+500;clearTimeout(loadT);loadLoop()}
+  if(!sound&&cur>=0&&wantFull()!==full&&now>modeT){modeT=now+500;clearTimeout(loadT);load()}
   /* barra de progreso */
   if(vid.duration){
     lcdBar.style.width=(vid.currentTime/vid.duration*100).toFixed(1)+'%';
@@ -1186,12 +1199,28 @@ function frame(now){
 /* pausar lo que no se ve */
 new IntersectionObserver(es=>{
   zoneOn=es[0].isIntersecting;
-  if(!zoneOn){if(sound)stopSound(true);vid.pause()}else if(cur>=0){if(!vid.src||vid.muted===false)loadLoop();else{const p=vid.play();if(p)p.catch(()=>{})}}
+  if(!zoneOn){if(sound)stopSound(true);vid.pause()}else if(cur>=0){if(auto())playSound();else if(!vid.src||vid.muted===false)loadLoop();else{const p=vid.play();if(p)p.catch(()=>{})}}
 }).observe(zone);
-const minis=$$('.making video');
-new IntersectionObserver(es=>{
-  if(es[0].isIntersecting){minis.forEach(v=>{try{v.currentTime=0}catch(_){ }const p=v.play();if(p)p.catch(()=>{})})}else minis.forEach(v=>v.pause());
-},{threshold:.2}).observe($('.making .cols'));
+/* caso Balay: el mismo plano con y sin gatos, con una barra para comparar */
+{
+  const box=$('#cmp .cmp-v'),rg=box.querySelector('input'),vb=box.querySelector('.cb'),va=box.querySelector('.ca');
+  let drag=false,touched=false,seen=false,tw=0;
+  const set=p=>{p=clamp(p,0,100);box.style.setProperty('--pos',p.toFixed(2)+'%');rg.value=Math.round(p);box.classList.toggle('lo',p<16);box.classList.toggle('hi',p>84)};
+  const at=e=>{const r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+  box.addEventListener('pointerdown',e=>{if(e.button)return;drag=touched=true;cancelAnimationFrame(tw);try{box.setPointerCapture(e.pointerId)}catch(_){ }at(e)});
+  box.addEventListener('pointermove',e=>{if(drag)at(e)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>box.addEventListener(n,()=>{drag=false}));
+  rg.addEventListener('input',()=>{touched=true;cancelAnimationFrame(tw);set(+rg.value)});
+  const both=f=>[vb,va].forEach(f),go=()=>both(v=>{const p=v.play();if(p)p.catch(()=>{})});
+  vb.addEventListener('ended',()=>{both(v=>{try{v.currentTime=0}catch(_){ }});go()});
+  setInterval(()=>{if(vb.paused||vb.readyState<2||va.readyState<2)return;if(Math.abs(va.currentTime-vb.currentTime)>.07){try{va.currentTime=vb.currentTime}catch(_){ }}if(va.paused){const p=va.play();if(p)p.catch(()=>{})}},250);
+  /* la primera vez la barra se mueve sola un momento para que se vea que se puede arrastrar */
+  const hint=()=>{const t0=performance.now();const f=n=>{if(touched)return;const k=(n-t0)/2200;if(k>=1){set(50);return}set(50+Math.sin(k*Math.PI*2)*16*(1-k*.35));tw=requestAnimationFrame(f)};tw=requestAnimationFrame(f)};
+  new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){go();if(!seen&&!RM){seen=true;setTimeout(hint,500)}}else both(v=>v.pause());
+  },{threshold:.3}).observe(box);
+  set(50);
+}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
@@ -1209,7 +1238,7 @@ const cells=$$('#wall .cell[data-i]');let labLive=-1;
 $$('.morebtn').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.cell[hidden]').forEach(c=>c.hidden=false);b.remove()});
 function labLoop(c){const v=c.querySelector('video'),w=LAB[+c.dataset.i];if(c.classList.contains('live'))return;if(!v.src||v.src.indexOf('-loop')<0){v.muted=true;v.loop=true;v.src='v/'+w.id+'-loop.mp4'}const p=v.play();if(p)p.catch(()=>{})}
 function labStop(){if(labLive<0)return;const c=cells[labLive],v=c.querySelector('video');labLive=-1;c.classList.remove('live');c.querySelector('.gi').textContent='▶';c.querySelector('.gt').textContent=T('Con sonido','With sound');v.pause();v.removeAttribute('src');v.load();if(c.classList.contains('on'))labLoop(c)}
-function labPlay(i){const c=cells[i],v=c.querySelector('video'),w=LAB[i];if(labLive===i){labStop();return}labStop();if(sound)stopSound();labLive=i;c.classList.add('live');c.querySelector('.gi').textContent='■';c.querySelector('.gt').textContent=T('Parar','Stop');v.loop=false;v.muted=false;v.src='v/'+w.id+'.mp4';const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
+function labPlay(i){const c=cells[i],v=c.querySelector('video'),w=LAB[i];if(labLive===i){wantSound=false;labStop();return}labStop();if(sound)stopSound();wantSound=true;labLive=i;c.classList.add('live');c.querySelector('.gi').textContent='■';c.querySelector('.gt').textContent=T('Parar','Stop');v.loop=false;v.muted=false;v.src='v/'+w.id+'.mp4';const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
 cells.forEach((c,i)=>{c.querySelector('.xl').onclick=()=>{const v=c.querySelector('video');openCine(LAB[i],labLive===i?v.currentTime:0,Tw(LAB[i],'k'))};c.querySelector('.ms').onclick=()=>labPlay(i);c.querySelector('video').addEventListener('ended',()=>{if(labLive===i)labStop()})});
 const labIO=new IntersectionObserver(es=>es.forEach(x=>{const c=x.target,i=+c.dataset.i;c.classList.toggle('on',x.isIntersecting);if(x.isIntersecting)labLoop(c);else{if(labLive===i)labStop();c.querySelector('video').pause()}}),{threshold:.25});
 cells.forEach(c=>labIO.observe(c));
@@ -1238,7 +1267,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 const cine=$('#cine'),cineV=$('#cineV'),cineFs=$('#cineFs');let cineFrom=null;
 function openCine(w,at,sub){
   cineFrom=document.activeElement;
-  if(sound)stopSound();labStop();
+  if(sound)stopSound();labStop();rested=true;
   $('#cineT').textContent=w.id&&EN[w.id]?Tw(w,'t'):w.t;$('#cineC').textContent=sub||'';
   cine.hidden=false;document.documentElement.classList.add('cine-on');
   cineV.poster='p/'+w.id+'.jpg';cineV.muted=false;cineV.src='v/'+w.id+'.mp4';
@@ -1265,12 +1294,6 @@ cineFs.onclick=()=>{
 $('#cineX').onclick=closeCine;
 cine.addEventListener('click',e=>{if(e.target===cine)closeCine()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!cine.hidden)closeCine()});
-$$('.making .mini').forEach(m=>{
-  const v=m.querySelector('video'),id=v.getAttribute('src').replace(/^v\/|\.mp4$/g,''),b=document.createElement('button');
-  b.className='xl';b.type='button';b.innerHTML=XL;b.setAttribute('aria-label','Ver en grande');b.setAttribute('data-en-aria-label','View large');
-  m.querySelector('.ms').appendChild(b);
-  b.onclick=()=>openCine({id,t:'No te rayes, que no se raya'},v.currentTime,'Balay · '+m.querySelector('figcaption').textContent.replace(/\s+/g,' ').trim());
-});
 
 /* idioma: el español va en la página y el inglés en data-en */
 function applyLang(){
