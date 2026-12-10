@@ -1052,7 +1052,7 @@ const rows=$$('.row'),heads=$$('.row-h');
 $('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);$('#statN').textContent=W.filter(w=>!w.x).length+LAB.length;$('#statB').textContent=BRANDS.length;
 $('#tr').innerHTML=[...BRANDS,...BRANDS].map(b=>'<span>'+b+'</span>').join('');$('#heroClients').innerHTML=BRANDS.map(b=>'<span>'+b+'</span>').join('');$('#bw').innerHTML=BRANDS.map((b,i)=>'<span>'+b+(i<BRANDS.length-1?'<i>/</i>':'')+'</span>').join(' ');
 
-let cur=-1,sound=false,wantSound=false,rested=false,lastUser=-1e9,lockUntil=0,loadT=0,port=false,mob=false,land=false,zoneOn=true,lastZap=0;
+let cur=-1,sound=false,wantSound=false,rested=false,lastUser=-1e9,lockUntil=0,loadT=0,manual=false,port=false,mob=false,land=false,zoneOn=true,lastZap=0;
 let vw=0,vh=0,heroH=1,bandH=300,G={};const heroCopy=$('.hero-copy'),heroCl=$('.hero-clients');
 function layout(){
   vw=dock.clientWidth;vh=dock.clientHeight;heroH=hero.offsetHeight;mob=vw<900;
@@ -1125,16 +1125,18 @@ let osdT=0;
 function flashOSD(){osd.classList.add('show');clearTimeout(osdT);osdT=setTimeout(()=>osd.classList.remove('show'),1500)}
 
 let full=false,modeT=0,chT=0;
-const wantFull=()=>spy()||(cur>=0&&!!W[cur].h);
+const wantFull=()=>spy()||manual||(cur>=0&&!!W[cur].h);
+/* en la lista el anuncio entero se repite; en portada, si ya han tocado las flechas, acaba y pasa al siguiente */
+const loops=w=>!w.h&&!(manual&&!spy());
 const isFull=w=>vid.getAttribute('src')==='v/'+w.id+'.mp4';
 function loadLoop(){
   const w=W[cur];full=wantFull();dev.classList.toggle('full',full);if(!full)lcdT.textContent=w.d;lcdCh.textContent=osdCh.textContent=chl(cur);
-  tune(180);vid.loop=!w.h;vid.muted=true;vid.src='v/'+w.id+(full?'.mp4':'-loop.mp4');
+  tune(180);vid.loop=loops(w);vid.muted=true;vid.src='v/'+w.id+(full?'.mp4':'-loop.mp4');
   const p=vid.play();if(p)p.catch(()=>{});
 }
 vid.addEventListener('loadeddata',tuned);
 /* con el sonido activado, al acabar un vídeo la tele pasa al canal siguiente, también con sonido */
-vid.addEventListener('ended',()=>{if(!sound)return;if(wantSound&&!spy()&&zoneOn){lastUser=performance.now();setCh(step(1),true)}else{rested=true;stopSound()}});
+vid.addEventListener('ended',()=>{if(!sound){if(manual&&cur>=0){if(!spy()&&zoneOn)setCh(step(1),true);else if(!W[cur].h){try{vid.currentTime=0}catch(_){ }const p=vid.play();if(p)p.catch(()=>{})}}return}if(wantSound&&!spy()&&zoneOn){lastUser=performance.now();setCh(step(1),true)}else{rested=true;stopSound()}});
 const auto=()=>wantSound&&zoneOn&&!rested&&labLive<0&&cine.hidden,load=()=>auto()?playSound():loadLoop();
 
 function setCh(i,now){
@@ -1164,7 +1166,7 @@ function playSound(){
 function stopSound(silent){
   sound=false;dev.classList.remove('live');labels();
   if(silent||cur<0){lcdBar.style.width='0';if(cur>=0)lcdT.textContent=W[cur].d;return}
-  if(wantFull()&&isFull(W[cur])){full=true;dev.classList.add('full');vid.muted=true;vid.loop=!W[cur].h;const p=vid.play();if(p)p.catch(()=>{})}
+  if(wantFull()&&isFull(W[cur])){full=true;dev.classList.add('full');vid.muted=true;vid.loop=loops(W[cur]);const p=vid.play();if(p)p.catch(()=>{})}
   else{lcdBar.style.width='0';loadLoop()}
 }
 const toggleSound=()=>{if(sound){wantSound=false;stopSound()}else playSound()};
@@ -1181,7 +1183,7 @@ function goRow(i){
   lockUntil=performance.now()+1100;setCh(i,true);
   scrollTo({top:y,behavior:RM?'auto':'smooth'});
 }
-function change(dir){lastUser=performance.now();const i=step(dir);if(spy())goRow(i);else setCh(i,true)}
+function change(dir){lastUser=performance.now();manual=true;const i=step(dir);if(spy())goRow(i);else setCh(i,true)}
 $('#chUp').onclick=()=>change(1);$('#chDn').onclick=()=>change(-1);
 playKey.onclick=toggleSound;
 heads.forEach((h,i)=>h.onclick=()=>{lastUser=performance.now();if(i===cur&&spy())toggleSound();else goRow(i)});
@@ -1235,7 +1237,7 @@ function frame(now){
         if(best>=0&&best!==cur)setCh(best);
       }
     }
-  }else if(!RM&&!sound&&!document.hidden&&now-lastUser>7000&&now-lastZap>4300&&!(cur>=0&&W[cur].h&&!vid.ended&&now-chT<90000)){
+  }else if(!RM&&!sound&&!document.hidden&&now-lastUser>7000&&now-lastZap>4300&&!(cur>=0&&W[cur].h&&!vid.ended&&now-chT<90000)&&!(manual&&cur>=0&&!vid.ended&&now-chT<(vid.duration||90)*1000+8000)){
     lastZap=now;if(cur>=0)setCh(step(1));
   }
   /* al entrar o salir de la lista cambia entre el bucle corto y el anuncio entero */
