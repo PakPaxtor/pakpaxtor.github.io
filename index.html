@@ -697,6 +697,15 @@ html.cine-on{overflow:hidden}
   .cast{grid-template-columns:1fr}
   .svc li{grid-template-columns:1fr}
 }
+/* móvil en horizontal: primera pantalla solo monitor; después monitor a la izquierda y texto a la derecha */
+html.land .top{padding:.3rem 4vw}
+html.land .hero{min-height:0;padding-bottom:1.6rem}
+html.land .hero-copy{padding-top:calc(100svh + 1.2rem);margin:0 4vw 0 47vw;text-align:left;justify-items:start}
+html.land .hero-copy .say1{font-size:2rem}
+html.land .hero-clients{margin:1.6rem 4vw 0 47vw;align-items:flex-start}
+html.land .hero-clients>div{justify-content:flex-start}
+html.land .band{display:none}
+html.land .work{padding:1.4rem 4vw 46vh 47vw}
 </style>
 </head>
 <body>
@@ -1042,11 +1051,15 @@ const rows=$$('.row'),heads=$$('.row-h');
 $('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS);$('#statN').textContent=W.filter(w=>!w.x).length+LAB.length;$('#statB').textContent=BRANDS.length;
 $('#tr').innerHTML=[...BRANDS,...BRANDS].map(b=>'<span>'+b+'</span>').join('');$('#heroClients').innerHTML=BRANDS.map(b=>'<span>'+b+'</span>').join('');$('#bw').innerHTML=BRANDS.map((b,i)=>'<span>'+b+(i<BRANDS.length-1?'<i>/</i>':'')+'</span>').join(' ');
 
-let cur=-1,sound=false,wantSound=false,rested=false,lastUser=-1e9,lockUntil=0,loadT=0,port=false,mob=false,zoneOn=true,lastZap=0;
+let cur=-1,sound=false,wantSound=false,rested=false,lastUser=-1e9,lockUntil=0,loadT=0,port=false,mob=false,land=false,zoneOn=true,lastZap=0;
 let vw=0,vh=0,heroH=1,bandH=300,G={};const heroCopy=$('.hero-copy'),heroCl=$('.hero-clients');
 function layout(){
   vw=dock.clientWidth;vh=dock.clientHeight;heroH=hero.offsetHeight;mob=vw<900;
-  if(mob){
+  land=mob&&vw>vh&&vh<=540;root.classList.toggle('land',land);
+  if(land){
+    const nh=$('.top').offsetHeight,cy=nh+(vh-nh)/2,h={x:vw/2,y:cy,s:Math.min(vw*.96/760,(vh-nh-8)/480)},d={x:vw*.235,y:cy,s:Math.min(vw*.42/760,(vh-nh-16)/480)};
+    bandH=nh;root.style.setProperty('--bandH',nh+'px');heroH=hero.offsetHeight;G={hero:h,heroP:h,dock:d,dockP:d};
+  }else if(mob){
     const s=Math.min(vw*.92/760,vh*.34/480);bandH=Math.round(62+480*s+22);
     root.style.setProperty('--bandH',bandH+'px');
     const h={x:vw/2,y:vh*.33,s:Math.min(vw*.94/760,vh*.42/480)},d={x:vw/2,y:62+240*s+6,s};
@@ -1159,7 +1172,7 @@ const visible=()=>rows.map((r,i)=>r.hidden?-1:i).filter(i=>i>=0);
 const pool=()=>spy()?visible():W.map((w,i)=>i).filter(i=>W[i].h||W[i].x||!rows[i].hidden);
 function step(dir){const v=pool();if(!v.length)return cur;let k=v.indexOf(cur);if(k<0)k=dir>0?-1:0;return v[(k+dir+v.length)%v.length]}
 const spyY=()=>mob?bandH+(vh-bandH)*.4:vh*.5;
-const prog=()=>clamp(scrollY/(mob?Math.max(60,G.hero.y-G.dock.y):heroH*.92),0,1);
+const prog=()=>clamp(scrollY/(land?vh*.6:mob?Math.max(60,G.hero.y-G.dock.y):heroH*.92),0,1);
 const spy=()=>scrollY>heroH*.55;
 function goRow(i){
   const b=heads[i].getBoundingClientRect();let y=scrollY+b.top+b.height/2-spyY();
