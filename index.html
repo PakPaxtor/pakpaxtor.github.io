@@ -650,6 +650,19 @@ html.cine-on{overflow:hidden}
 .burger{display:none}
 .top nav .mo{display:none}
 .cell[hidden]{display:none!important}
+.wall[hidden]{display:none!important}
+.wall.sub{margin-top:clamp(2rem,4vw,3.4rem);padding-top:clamp(1.1rem,2vw,1.6rem);border-top:1px solid var(--line)}
+.grp-h+.wall.sub{margin-top:0;padding-top:.3rem;border-top:0}
+.subh{grid-column:span 6;display:flex;flex-direction:column;gap:.8rem}
+.subh h4,.subh p{margin:0}
+.subh.s2{grid-column:span 2}.subh.s3{grid-column:span 3}.subh.s4{grid-column:span 4}
+.subh.s6{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:.4rem 1.4rem}
+.subh .mono{color:var(--mut)}
+.subh h4{font-family:var(--disp);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,2.8vw,2.5rem);line-height:.95}
+.subh p{color:#b4b4b8;max-width:26rem;font-size:.98rem;line-height:1.45}
+.subh.s6 p{max-width:none;flex:1;min-width:14rem}
+.wall.sub.one .cell{grid-column:span 3}
+@media(max-width:899px){.subh,.subh.s2,.subh.s3,.subh.s4{grid-column:auto}.wall.sub.one .cell{grid-column:auto}}
 .morebtn{margin-top:clamp(1rem,2vw,1.6rem)}
 .making .lead{max-width:44rem}
 .castp{max-width:46rem;margin-bottom:1.2rem;color:#b4b4b8;font-size:1.02rem}
@@ -945,24 +958,37 @@ const LAB=[
  {g:'vid',id:'zaray',t:'En la oscuridad · Tráiler',k:'Tráiler · Zaray Vegas',d:'0:24',n:'El tráiler con el que se presentó el videoclip.'},
  {g:'fic',id:'suenos',t:'Sueños de un prompt · Granada',k:'Pieza onírica',d:'1:47',n:'Un sueño por la Alhambra y la Granada de las iglesias, de imagen en imagen.'},
  {g:'fic',id:'verano',t:'El último verano',k:'Cortometraje',d:'9:46',n:'Ficción sobre el archivo real de un campamento de 1995: todos los niños que salen están generados con IA.'},
- {g:'exp',id:'actionpak',t:'Action Pak',k:'Tráiler',d:'1:01',n:'El tráiler de una película de acción con Pak de protagonista.'},
- {g:'exp',id:'shane',t:'Noir en Málaga',k:'Thriller · escena',d:'1:32',n:'Una noche de cine negro entre el puerto y las azoteas, a lo Shane Black.'},
- {g:'exp',id:'psico',t:'Psiconautas',k:'Viaje',d:'1:21',n:'De una habitación de hotel al interior de un caleidoscopio.'},
- {g:'exp',id:'kungfu',t:'Kung fu gitano',k:'Personaje',d:'1:08',n:'Un chaval, un radiocasete y kung fu en el descampado del barrio.'},
- {g:'exp',id:'furia',t:'La furia',k:'Universo Kung fu gitano',d:'0:25',n:'Del mismo universo que Kung fu gitano: el tipo del parking está retando al chaval que hace kung fu.'},
- {g:'exp',id:'preguntas',t:'16 Questions, No Scripted Answers',k:'Conversación con el modelo',d:'8:17',n:'Dieciséis preguntas a Seedance 2.5 sin escribirle la respuesta: lo que se ve es lo que contestó.'},
- {g:'exp',id:'scrapguts',t:'Scrapguts',k:'Claymation',d:'1:06',n:'Plastilina, ciencia y caos desde el basurero interdimensional.'},
- {g:'exp',id:'dopamina',t:'Dopamina',k:'Cambio de mundo',d:'0:26',n:'Un personaje pasa de un prado de plastilina a un callejón de neón sin cortar el plano.'},
- {g:'exp',id:'pov',t:'Sueños en primera persona',k:'Punto de vista',d:'0:59',n:'Un sueño visto desde dentro: tus manos, un prado y un zorro de cristal.'},
- {g:'exp',id:'pov2',t:'Sueños en primera persona · Plastilina',k:'Punto de vista',d:'0:44',n:'El mismo sueño, ahora por un valle de plastilina.'},
- {g:'exp',id:'giant',t:'Giant Village',k:'Prueba de escala',d:'0:30',n:'Un paseo por encima de un gigante dormido.'},
- {g:'exp',id:'byn',t:'El archivo',k:'Blanco y negro',d:'0:30',n:'Manos, estanterías sin fin y un despertador: medio minuto en blanco y negro.'},
- {g:'exp',id:'coche',t:'Motion Recast · Carretera',k:'Motion transfer',d:'0:18',n:'Una maqueta 3D marca la cámara y el movimiento del plano final. La maqueta va en la esquina.'},
- {g:'exp',id:'constantinopla',t:'Time Machine · Constantinopla, 1453',k:'Automatización · 2025',d:'1:45',n:'Time Machine es un experimento de automatización: le das una fecha y una ciudad y entrega un documental. Escribe el guion, genera los planos y los monta solo. Aquí, Constantinopla en 1453.'},
- {g:'exp',id:'newyork',t:'Time Machine · Nueva York, 2050',k:'Automatización · 2025',d:'1:45',n:'El mismo sistema con otra fecha y otra ciudad: Nueva York en 2050. Guion, planos y montaje salen de forma automática.'},
- {g:'exp',id:'roma',t:'Time Machine · Roma, año 117',k:'Automatización · 2025',d:'1:45',n:'Roma en el año 117, generado de principio a fin por Time Machine a partir de la fecha y la ciudad.'}
+ {g:'exp',s:'cine',id:'actionpak',t:'Action Pak',k:'Tráiler',d:'1:01',n:'El tráiler de una película de acción con Pak de protagonista.'},
+ {g:'exp',s:'cine',id:'shane',t:'Noir en Málaga',k:'Thriller · escena',d:'1:32',n:'Una noche de cine negro entre el puerto y las azoteas, a lo Shane Black.'},
+ {g:'exp',s:'cine',id:'psico',t:'Psiconautas',k:'Viaje',d:'1:21',n:'De una habitación de hotel al interior de un caleidoscopio.'},
+ {g:'exp',s:'cine',id:'scrapguts',t:'Scrapguts',k:'Claymation',d:'1:06',n:'Plastilina, ciencia y caos desde el basurero interdimensional.'},
+ {g:'exp',s:'kfg',id:'kungfu',t:'Kung fu gitano',k:'Personaje',d:'1:08',n:'Un chaval, un radiocasete y kung fu en el descampado del barrio.'},
+ {g:'exp',s:'kfg',id:'furia',t:'La furia',k:'Personaje',d:'0:25',n:'El tipo del parking está retando al chaval que hace kung fu.'},
+ {g:'exp',s:'modelo',id:'preguntas',t:'16 Questions, No Scripted Answers',k:'Conversación con el modelo',d:'8:17',n:'Dieciséis preguntas a Seedance 2.5 sin escribirle la respuesta: lo que se ve es lo que contestó.'},
+ {g:'exp',s:'vlog',id:'vlog',t:'Vlog',k:'Personaje',d:'0:36',n:'Un vlog por la calle que se va torciendo.'},
+ {g:'exp',s:'vlog',id:'spider',t:'Spider Interview',k:'Criatura',d:'0:30',n:'Una entrevista en el banco de un parque con alguien hecho de arañas.'},
+ {g:'exp',s:'vlog',id:'giant',t:'Giant Village',k:'Prueba de escala',d:'0:30',n:'Un paseo por encima de un gigante dormido.'},
+ {g:'exp',s:'cont',id:'pov',t:'Sueños en primera persona',k:'Punto de vista',d:'0:59',n:'Un sueño visto desde dentro: tus manos, un prado y un zorro de cristal.'},
+ {g:'exp',s:'cont',id:'pov2',t:'Sueños en primera persona · Plastilina',k:'Punto de vista',d:'0:44',n:'El mismo sueño, ahora por un valle de plastilina.'},
+ {g:'exp',s:'cont',id:'dopamina',t:'Dopamina',k:'Cambio de mundo',d:'0:26',n:'Un personaje pasa de un prado de plastilina a un callejón de neón sin cortar el plano.'},
+ {g:'exp',s:'corto',id:'byn',t:'El archivo',k:'Blanco y negro',d:'0:30',n:'Manos, estanterías sin fin y un despertador: medio minuto en blanco y negro.'},
+ {g:'exp',s:'recast',id:'coche',t:'Motion Recast · Carretera',k:'Motion transfer',d:'0:18',n:'Una maqueta 3D marca la cámara y el movimiento del plano final. La maqueta va en la esquina.'},
+ {g:'exp',s:'tm',id:'constantinopla',t:'Time Machine · Constantinopla, 1453',k:'Automatización · 2025',d:'1:45',n:'Constantinopla en 1453: guion, planos y montaje generados de forma automática.'},
+ {g:'exp',s:'tm',id:'newyork',t:'Time Machine · Nueva York, 2050',k:'Automatización · 2025',d:'1:45',n:'El mismo sistema con otra fecha y otra ciudad: Nueva York en 2050.'},
+ {g:'exp',s:'tm',id:'roma',t:'Time Machine · Roma, año 117',k:'Automatización · 2025',d:'1:45',n:'Roma en el año 117, generado de principio a fin por Time Machine a partir de la fecha y la ciudad.'}
 ];
 const GROUPS=[['vid','Videoclips','Dirigidos y hechos en el estudio.','Music videos','Directed and made in the studio.'],['fic','Ficción','Cortos y piezas propias.','Fiction','Shorts and original pieces.'],['exp','Experimentos','La técnica se prueba aquí antes.','Experiments','Technique gets tested here first.']];
+const SUBS=[
+ ['cine','Escenas y tráilers','Arranques, escenas y tráilers de películas que todavía no existen.','Scenes and trailers','Openings, scenes and trailers for films that don’t exist yet.'],
+ ['kfg','Universo Kung fu gitano','Una historia que lleva años rondándome la cabeza. La voy sacando poco a poco.','The Kung fu gitano universe','A story that has been going round my head for years. I’m letting it out bit by bit.'],
+ ['modelo','Hablando con el modelo','Le pregunto directamente al modelo de vídeo y dejo que conteste.','Talking to the model','I ask the video model directly and let it answer.'],
+ ['vlog','Vlog por el multiverso','Integración hiperrealista: me meto yo mismo en la IA y hago de vlogger por otros mundos.','A vlog across the multiverse','Hyperreal integration: I put myself inside the AI and vlog my way through other worlds.'],
+ ['cont','Planos continuos','Vídeos largos de una sola toma, de hasta un minuto, sin un corte.','Continuous takes','Long single-take videos, up to a minute, without a cut.'],
+ ['corto','Cine en corto','Clips de 30 a 45 segundos con acabado de cine, cada uno en un estilo.','Short-form cinema','30 to 45 second clips with a cinema finish, each in its own style.'],
+ ['recast','Motion Recast','Una maqueta 3D marca la cámara y el movimiento; la IA pone la imagen final.','Motion Recast','A 3D mock-up sets the camera and the movement; AI delivers the final image.'],
+ ['tm','Time Machine','Automatización: le das una fecha y una ciudad y entrega un documental. Escribe el guion, genera los planos y los monta solo.','Time Machine','Automation: give it a date and a city and it delivers a documentary. It writes the script, generates the shots and edits them on its own.']
+];
+const SUBLIM=4;
 /* inglés: solo lo que cambia respecto al español */
 const EN={
  reel:{n:'Under a minute with the best of the studio.'},
@@ -986,14 +1012,16 @@ const EN={
  scrapguts:{n:'Clay, science and chaos from the interdimensional junkyard.'},
  pov:{t:'First-person dreams',k:'Point of view',n:'A dream seen from the inside: your hands, a meadow and a glass fox.'},
  preguntas:{k:'Talking to the model',n:'Sixteen questions put to Seedance 2.5 with no answer written for it: what you see is what it replied.'},
+ spider:{k:'Creature',n:'An interview on a park bench with someone made of spiders.'},
+ vlog:{k:'Character',n:'A street vlog that slowly goes wrong.'},
  dopamina:{k:'World switch',n:'A character goes from a clay meadow to a neon alley without a cut.'},
  coche:{t:'Motion Recast · Road',n:'A 3D mock-up sets the camera and the movement of the final shot. The mock-up sits in the corner.'},
  giant:{k:'Scale test',n:'A walk across a sleeping giant.'},
- furia:{k:'Kung fu gitano universe',n:'From the same universe as Kung fu gitano: the man in the car park is calling out the kid who does kung fu.'},
+ furia:{k:'Character',n:'The man in the car park is calling out the kid who does kung fu.'},
  byn:{t:'The archive',k:'Black and white',n:'Hands, endless shelves and an alarm clock: half a minute in black and white.'},
  pov2:{t:'First-person dreams · Clay',k:'Point of view',n:'The same dream, now through a valley of clay.'},
- constantinopla:{t:'Time Machine · Constantinople, 1453',k:'Automation · 2025',n:'Time Machine is an automation experiment: give it a date and a city and it delivers a documentary. It writes the script, generates the shots and edits them on its own. Here, Constantinople in 1453.'},
- newyork:{t:'Time Machine · New York, 2050',k:'Automation · 2025',n:'The same system with another date and another city: New York in 2050. Script, shots and edit all come out automatically.'},
+ constantinopla:{t:'Time Machine · Constantinople, 1453',k:'Automation · 2025',n:'Constantinople in 1453: script, shots and edit generated automatically.'},
+ newyork:{t:'Time Machine · New York, 2050',k:'Automation · 2025',n:'The same system with another date and another city: New York in 2050.'},
  roma:{t:'Time Machine · Rome, AD 117',k:'Automation · 2025',n:'Rome in AD 117, generated from start to finish by Time Machine from the date and the city.'}
 };
 const CRL={Agencia:'Agency','Producción':'Production','Dirección':'Director',Cliente:'Client',Sonido:'Sound',Marcas:'Brands'};
@@ -1278,11 +1306,22 @@ const labCell=(w,i,big,hid)=>'<figure class="cell'+(big?' big':'')+'" data-i="'+
 const MORE='<div class="cell more"><h3 data-en="The latest, on Instagram">Lo último, en Instagram</h3><p data-en="The newest tests show up there first.">Las pruebas más recientes salen primero ahí.</p><a class="btn" href="https://www.instagram.com/pakpaxtor/" target="_blank" rel="noopener">Instagram @pakpaxtor ↗</a></div>';
 wall.innerHTML=GROUPS.map(([g,t,p,te,pe])=>{
   const it=LAB.map((w,i)=>[w,i]).filter(x=>x[0].g===g),n=it.length,two=g==='fic'||(g==='vid'&&n%2===0),tri=two&&n%2===1&&n>=5;
-  return '<div class="grp"><div class="grp-h"><h3'+D(te)+'>'+t+'</h3><p'+D(pe)+'>'+p+'</p><span class="mono"'+D(pad(n)+' pieces')+'>'+pad(n)+' piezas</span></div><div class="wall'+(two?' two':'')+(tri?' tri':'')+'">'+it.map((x,k)=>labCell(x[0],x[1],g==='vid'&&!two&&k===0,k>=LIM[g])).join('')+(g==='exp'?MORE:'')+'</div>'+(n>LIM[g]?'<button class="btn morebtn" type="button"'+D('Show '+(n-LIM[g])+' more ↓')+'>Ver '+(n-LIM[g])+' más ↓</button>':'')+'</div>';
+  const head='<div class="grp-h"><h3'+D(te)+'>'+t+'</h3><p'+D(pe)+'>'+p+'</p><span class="mono"'+D(pad(n)+' pieces')+'>'+pad(n)+' piezas</span></div>';
+  if(g==='exp'){
+    /* cada serie: su cabecera y sus piezas; la cabecera ocupa lo que dejan libre las piezas */
+    let k=0,hid=0;
+    const subs=SUBS.map(([key,st,sp,ste,spe])=>{
+      const xs=it.filter(x=>x[0].s===key),m=xs.length;if(!m)return '';
+      const quad=m>1&&m%3===1,span=m===1?3:m%3===2?2:6,h=k>=SUBLIM;k++;if(h)hid++;
+      return '<div class="wall sub'+(m===1||quad?' one':'')+'"'+(h?' hidden':'')+'><div class="subh s'+span+'"><span class="mono">'+pad(k)+'</span><h4'+D(ste)+'>'+st+'</h4><p'+D(spe)+'>'+sp+'</p></div>'+xs.map(x=>labCell(x[0],x[1],false,false)).join('')+'</div>';
+    }).join('');
+    return '<div class="grp">'+head+subs+'<div class="wall sub">'+MORE+'</div>'+(hid?'<button class="btn morebtn" type="button"'+D('Show '+hid+' more series ↓')+'>Ver '+hid+' series más ↓</button>':'')+'</div>';
+  }
+  return '<div class="grp">'+head+'<div class="wall'+(two?' two':'')+(tri?' tri':'')+'">'+it.map((x,k)=>labCell(x[0],x[1],g==='vid'&&!two&&k===0,k>=LIM[g])).join('')+'</div>'+(n>LIM[g]?'<button class="btn morebtn" type="button"'+D('Show '+(n-LIM[g])+' more ↓')+'>Ver '+(n-LIM[g])+' más ↓</button>':'')+'</div>';
 }).join('');
-{const n=LAB.filter(w=>w.g==='exp').length%3;wall.style.setProperty('--mspan',n?(3-n)*2:6)}
-const cells=$$('#wall .cell[data-i]');let labLive=-1;
-$$('.morebtn').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.cell[hidden]').forEach(c=>c.hidden=false);b.remove()});
+wall.style.setProperty('--mspan',6);
+const cells=[];$$('#wall .cell[data-i]').forEach(c=>cells[+c.dataset.i]=c);let labLive=-1;
+$$('.morebtn').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.cell[hidden],.wall[hidden]').forEach(c=>c.hidden=false);b.remove()});
 function labLoop(c){const v=c.querySelector('video'),w=LAB[+c.dataset.i];if(c.classList.contains('live'))return;if(!v.src||v.src.indexOf('-loop')<0){v.muted=true;v.loop=true;v.src='v/'+w.id+'-loop.mp4'}const p=v.play();if(p)p.catch(()=>{})}
 function labStop(){if(labLive<0)return;const c=cells[labLive],v=c.querySelector('video');labLive=-1;c.classList.remove('live');c.querySelector('.gi').textContent='▶';c.querySelector('.gt').textContent=T('Con sonido','With sound');v.pause();v.removeAttribute('src');v.load();if(c.classList.contains('on'))labLoop(c)}
 function labPlay(i){const c=cells[i],v=c.querySelector('video'),w=LAB[i];if(labLive===i){wantSound=false;labStop();return}labStop();if(sound)stopSound();wantSound=true;audio();labLive=i;c.classList.add('live');c.querySelector('.gi').textContent='■';c.querySelector('.gt').textContent=T('Parar','Stop');v.loop=false;v.muted=false;v.src='v/'+w.id+'.mp4';const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
