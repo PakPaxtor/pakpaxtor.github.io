@@ -85,8 +85,8 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
 .osd2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hot);box-shadow:0 0 8px var(--hot);animation:blink 1.1s steps(2) infinite}
 .dev.live .osd2{display:flex}
 #noise{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-@keyframes lock{0%{filter:brightness(1.75) contrast(.8) saturate(.15) blur(2.5px);transform:scale(1.02) translateY(-6px)}30%{filter:brightness(1.2) contrast(1.05) saturate(.6) blur(.6px);transform:scale(1.005) translateY(2px)}100%{filter:none;transform:none}}
-.view video.lock{animation:lock .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes lock{0%{filter:brightness(1.5) contrast(.9) saturate(.4);transform:scale(1.012)}100%{filter:none;transform:none}}
+.view video.lock{animation:lock .2s cubic-bezier(.2,.7,.2,1)}
 .glass{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 24%,transparent 38%),repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 46px rgba(0,0,0,.55);pointer-events:none}
 .side{position:absolute;left:662px;top:20px;width:78px;height:362px;display:flex;flex-direction:column;align-items:center;gap:13px;transform-style:preserve-3d}
 .tally{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:7.5px;letter-spacing:.12em;color:#8b8b92;padding-top:4px}
@@ -780,9 +780,9 @@ html.land .work{padding:1.4rem 4vw 46vh 47vw}
   <section class="hero">
     <div class="sphere" aria-hidden="true"></div>
     <div class="hero-copy">
-      <p class="eyebrow">Pak Paxtor · Film developer</p>
+      <p class="eyebrow" data-en="Pak Paxtor · AI creative and technical direction">Pak Paxtor · Dirección creativa y técnica de IA</p>
       <h1 class="say1 duo"><span>Paxtor </span><span>Studio</span></h1>
-      <p class="sub1" data-en="Pak Paxtor develops stories and the tools to tell them. Advertising, music videos and fiction made with AI: fully generative, or hybrid on top of a live-action shoot.">Pak Paxtor desarrolla historias y las herramientas para contarlas. Publicidad, videoclips y ficción con IA: generativa de principio a fin o híbrida sobre rodaje real.</p>
+      <p class="sub1" data-en="I direct ads, music videos and fiction. I work with live action and generated imagery, and build my own tools when a shot calls for it.">Dirijo anuncios, videoclips y ficción. Trabajo con rodaje real e imagen generada, y desarrollo mis propias herramientas cuando un plano lo pide.</p>
       <div class="act1"><a class="btn solid" href="#contacto" data-en="Start a project">Empezar un proyecto</a><a class="btn" href="#programacion" data-en="See the work ↓">Ver el trabajo ↓</a></div>
     </div>
     <div class="hero-clients"><span class="mono" data-en="Clients">Clientes</span><div id="heroClients"></div></div>
@@ -948,8 +948,8 @@ const W=[
  {id:'balay',y:'2026',col:'#5d8fd0',s:'Balay',c:'Balay × Sra. Rushmore',t:'No te rayes, que no se raya',k:'Spot',r:'Consultoría de IA y generación',cr:[['Cliente','Balay'],['Agencia','Sra. Rushmore'],['Producción','Attic Films'],['Dirección','César Conti'],['Post','Sinedie']],d:'0:20',n:'Producción híbrida. Los gatos están hechos con IA generativa e integrados sobre rodaje real. Premio FAADA en Publifestival 2026. Más abajo está el paso a paso.'},
  {cr:[['Cliente','Izertis'],['Agencia','ProudMary'],['Producción','Sinedie']],id:'izertis2',y:'2026',col:'#d9903a',s:'Izertis',c:'Izertis × ProudMary',t:'Trust AI · El cumpleaños',k:'Spot',r:'Dirección creativa e IA',d:'0:29',n:'La campaña del astronauta, hecha con Sinedie para ProudMary Agency. Aquí llega a casa a tiempo de soplar las velas.'},
  {cr:[['Cliente','Izertis'],['Agencia','ProudMary'],['Producción','Sinedie']],id:'izertis',y:'2026',col:'#c4634a',s:'Izertis',c:'Izertis × ProudMary',t:'Trust AI · La cancha',k:'Spot',r:'Dirección creativa e IA',d:'0:10',n:'El mismo astronauta, ahora en la pista del barrio.'},
- {id:'ing',y:'2025',col:'#10b3a8',s:'ING',c:'ING × Sra. Rushmore',t:'Un pasito por delante',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','ING'],['Agencia','Sra. Rushmore'],['Producción','Bosalay'],['Dirección','Tomás Peña'],['Post','Serena']],d:'0:20',n:'Todos los planos de IA del spot, con prompting en JSON para ultrarrealismo: de textura VHS a look de cine.'},
- {id:'kfc',y:'2025',col:'#d2560a',s:'KFC',c:'KFC × PS21',t:'La Chingona',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','KFC'],['Agencia','PS21'],['Producción','Muscle Beach'],['Sonido','La Panadería']],d:'0:20',n:'Loops perfectos con Hailuo Minimax y encuadre exacto a base de prompting.'},
+ {id:'ing',y:'2025',col:'#10b3a8',s:'ING',c:'ING × Sra. Rushmore',t:'Un pasito por delante',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','ING'],['Agencia','Sra. Rushmore'],['Producción','Bosalay'],['Dirección','Tomás Peña'],['Post','Serena']],d:'0:20',n:'Generé todos los planos de IA del spot, desde las imágenes con textura VHS hasta las de acabado cinematográfico.'},
+ {id:'kfc',y:'2025',col:'#d2560a',s:'KFC',c:'KFC × PS21',t:'La Chingona',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','KFC'],['Agencia','PS21'],['Producción','Muscle Beach'],['Sonido','La Panadería']],d:'0:20',n:'Construí los bucles para que el movimiento volviera al punto de partida sin que se percibiera el corte.'},
  {id:'atleti',y:'2025',col:'#2a47d8',s:'Atlético de Madrid',c:'Atlético de Madrid × Havas',t:'Space Supporters Club',k:'Spot',r:'Dirección creativa y técnica',cr:[['Cliente','Atlético de Madrid'],['Agencia','Havas Creative']],d:'1:00',n:'Generación completa con IA: música original, efectos de sonido, animación y montaje.'},
  {id:'silver',y:'2025',col:'#b9b2a6',s:'Magnum',c:'TwoJeys × Magnum',t:'Silver Pleasure',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','Magnum y TwoJeys'],['Agencia','Havas Play'],['Producción','Be Sweet Films'],['Dirección','Tomás Peña'],['Post','Muscle Beach']],d:'1:20',n:'VFX con IA (Runway, Veo 2, Seedance) sobre rodaje real: fuego, choque de trenes, transformaciones y los conejos cartoon. Siete shortlists en Berlin Commercial 2025, VFX/Animation entre ellas.'}
 ];
@@ -979,7 +979,7 @@ const LAB=[
  {g:'exp',s:'tm',id:'newyork',t:'Time Machine · Nueva York, 2050',k:'Automatización · 2025',d:'1:45',n:'El mismo sistema con otra fecha y otra ciudad: Nueva York en 2050.'},
  {g:'exp',s:'tm',id:'roma',t:'Time Machine · Roma, año 117',k:'Automatización · 2025',d:'1:45',n:'Roma en el año 117, generado de principio a fin por Time Machine a partir de la fecha y la ciudad.'}
 ];
-const GROUPS=[['vid','Videoclips','Dirigidos y hechos en el estudio.','Music videos','Directed and made in the studio.'],['fic','Ficción','Cortos y piezas propias.','Fiction','Shorts and original pieces.'],['exp','Experimentos','La técnica se prueba aquí antes.','Experiments','Technique gets tested here first.']];
+const GROUPS=[['vid','Videoclips','Dirigidos y hechos en el estudio.','Music videos','Directed and made in the studio.'],['fic','Ficción','Cortos y piezas propias.','Fiction','Shorts and original pieces.'],['exp','Experimentos','¿Se puede pasar de un prado de plastilina a un callejón de neón sin cortar el plano? ¿Qué contesta Seedance si le hago dieciséis preguntas y no le escribo las respuestas? Aquí están las pruebas.','Experiments','Can you go from a clay meadow to a neon alley without cutting the shot? What does Seedance answer if I ask it sixteen questions and don’t write the answers? The tests are here.']];
 const SUBS=[
  ['cine','Escenas y tráilers','Arranques, escenas y tráilers de películas que todavía no existen.','Scenes and trailers','Openings, scenes and trailers for films that don’t exist yet.'],
  ['kfg','Universo Kung fu gitano','Una historia que lleva años rondándome la cabeza. La voy sacando poco a poco.','The Kung fu gitano universe','A story that has been going round my head for years. I’m letting it out bit by bit.'],
@@ -997,8 +997,8 @@ const EN={
  balay:{r:'AI consulting and generation',n:'Hybrid production. The cats are made with generative AI and composited over live action. FAADA Award at Publifestival 2026. The step-by-step is further down.'},
  izertis2:{t:'Trust AI · The birthday',r:'Creative direction and AI',n:'The astronaut campaign, made with Sinedie for ProudMary Agency. Here he gets home in time to blow out the candles.'},
  izertis:{t:'Trust AI · The court',r:'Creative direction and AI',n:'The same astronaut, now at the neighbourhood court.'},
- ing:{n:'Every AI shot in the spot, with JSON prompting for ultra-realism: from VHS texture to a cinema look.'},
- kfc:{n:'Perfect loops with Hailuo Minimax and exact framing through prompting.'},
+ ing:{n:'I generated every AI shot in the spot, from the VHS-textured images to the ones with a cinema finish.'},
+ kfc:{n:'I built the loops so the movement returned to its starting point without the cut showing.'},
  atleti:{r:'Creative and technical direction',n:'Generated entirely with AI: original music, sound effects, animation and edit.'},
  silver:{n:'AI VFX (Runway, Veo 2, Seedance) over live action: fire, a train crash, transformations and the cartoon rabbits. Seven shortlists at Berlin Commercial 2025, VFX/Animation among them.'},
  neck:{k:'Music video · Hazard Squad',n:'The full music video from the Ánima universe.'},
@@ -1100,7 +1100,7 @@ function layout(){
 addEventListener('resize',layout);
 
 /* nieve al cambiar de canal */
-let noiseUntil=0,tuning=false,tuneT=0,tuneMin=0,tuneEnd=-1e9;
+let noiseUntil=0,tuning=false,tuneT=0,tuneMin=0,tuneEnd=-1e9,tDim=0;const FADE=90;
 let noiseOn=false;
 function noiseLoop(now){if(drawNoise(now))requestAnimationFrame(noiseLoop);else noiseOn=false}
 function noiseGo(){if(!noiseOn){noiseOn=true;requestAnimationFrame(noiseLoop)}}
@@ -1110,7 +1110,7 @@ const NW=noise.width,NH=noise.height;
 const grain=[0,1,2,3].map(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),im=x.createImageData(256,256),d=im.data;for(let i=0;i<d.length;i+=4){const r=(Math.random()+Math.random()+Math.random())/3,v=Math.max(0,Math.min(255,(r-.5)*540+112));d[i]=v*.95;d[i+1]=v;d[i+2]=Math.min(255,v*1.06);d[i+3]=255}x.putImageData(im,0,0);return c});
 const vig=(()=>{const g=nctx.createRadialGradient(NW/2,NH/2,NH*.25,NW/2,NH/2,NW*.64);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.62)');return g})();
 let gpat=null,gf=0;
-function paintNoise(now,a){
+function paintNoise(now,a,dim){
   const c=nctx,t=now/1000;
   if(!gpat)gpat=grain.map(g=>c.createPattern(g,'repeat'));
   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
@@ -1120,26 +1120,28 @@ function paintNoise(now,a){
   /* unas pocas líneas que saltan de lado, como una cinta mal sincronizada */
   for(let k=0;k<3;k++){const y=(Math.random()*NH)|0,h=2+((Math.random()*6)|0),dx=((Math.random()*40)|0)-20;c.drawImage(noise,0,y,NW,h,dx,y,NW,h)}
   c.fillStyle=vig;c.fillRect(0,0,NW,NH);
+  if(dim>0){c.fillStyle='rgba(5,7,11,'+dim.toFixed(2)+')';c.fillRect(0,0,NW,NH)}
   noise.style.opacity=a.toFixed(2);
 }
-/* sintonizar: la nieve tapa la pantalla desde que se cambia de canal hasta que el vídeo nuevo ya tiene imagen */
-function tune(ms){
+/* sintonizar: un golpe seco de nieve al cambiar de canal; si el vídeo nuevo tarda en tener imagen, la nieve se apaga a casi negro mientras espera */
+function tune(ms,fresh){
   vid.style.opacity='0';if(RM)return;
   const n=performance.now();try{vid.pause()}catch(_){ }
-  if(!tuning||n-tuneT>2000){tuneT=n;tuneMin=0;if(n>tuneEnd+200)hissOn()}
-  tuning=true;tuneMin=Math.max(tuneMin,ms||220);paintNoise(n,.92);noiseGo();
+  if(fresh||!tuning){tuneT=n;tuneMin=0;tDim=0;hissOn()}
+  tuning=true;tuneMin=Math.max(tuneMin,ms||90);paintNoise(n,.92+tDim*.09,tDim);noiseGo();
 }
 function tuned(){
   vid.style.opacity='1';if(!tuning)return;
-  tuning=false;const n=performance.now();tuneEnd=Math.max(n+70,tuneT+tuneMin);hissOff((tuneEnd-n)/1000);
+  tuning=false;const n=performance.now();tuneEnd=Math.max(n+16,tuneT+tuneMin);hissOff((tuneEnd-n)/1000);
   if(!RM)setTimeout(()=>{vid.classList.remove('lock');void vid.offsetWidth;vid.classList.add('lock')},Math.max(0,tuneEnd-n));
 }
 function drawNoise(now){
   let a=clamp((noiseUntil-now)/120,0,.2);
-  if(tuning){if(now-tuneT>2600)tuned();else a=.92}
-  if(!tuning&&now<tuneEnd+240){const q=clamp((tuneEnd+240-now)/240,0,1);a=Math.max(a,.92*q*q)}
+  let dim=0;
+  if(tuning){if(now-tuneT>2600)tuned();else{tDim=clamp((now-tuneT-tuneMin)/140,0,1)*.88;dim=tDim;a=.92+dim*.09}}
+  if(!tuning&&now<tuneEnd+FADE){const q=clamp((tuneEnd+FADE-now)/FADE,0,1);a=Math.max(a,(.92+tDim*.09)*q);dim=tDim}
   if(a<=0){if(noise.style.opacity!=='0')noise.style.opacity='0';return false}
-  paintNoise(now,a);return true;
+  paintNoise(now,a,dim);return true;
 }
 /* el sonido de la nieve: ruido blanco filtrado, solo cuando el sonido está activado */
 let ac=null,nbuf=null,hiss=null;
@@ -1149,14 +1151,14 @@ function hissOn(){
   try{
     if(!nbuf){nbuf=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
     const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime;
-    s.buffer=nbuf;s.loop=true;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(900,t0);f.frequency.exponentialRampToValueAtTime(3600,t0+.2);
-    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.1,t0+.012);g.gain.setTargetAtTime(0,t0+1.1,.06);
-    s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);s.stop(t0+1.5);hiss={s,g};
+    s.buffer=nbuf;s.loop=true;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(900,t0);f.frequency.exponentialRampToValueAtTime(3600,t0+.09);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.1,t0+.008);g.gain.setTargetAtTime(0,t0+.09,.03);
+    s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);s.stop(t0+.4);hiss={s,g};
   }catch(_){hiss=null}
 }
 function hissOff(d){
   if(!hiss||!ac)return;const h=hiss,t0=ac.currentTime+Math.max(0,d||0);hiss=null;
-  try{h.g.gain.cancelScheduledValues(t0);h.g.gain.setTargetAtTime(0,t0,.035);h.s.stop(t0+.25)}catch(_){ }
+  try{h.g.gain.setTargetAtTime(0,t0,.025);h.s.stop(t0+.2)}catch(_){ }
 }
 let osdT=0;
 function flashOSD(){osd.classList.add('show');clearTimeout(osdT);osdT=setTimeout(()=>osd.classList.remove('show'),1500)}
@@ -1168,7 +1170,7 @@ const loops=w=>!w.h&&!(manual&&!spy());
 const isFull=w=>vid.getAttribute('src')==='v/'+w.id+'.mp4';
 function loadLoop(){
   const w=W[cur];full=wantFull();dev.classList.toggle('full',full);if(!full)lcdT.textContent=w.d;lcdCh.textContent=osdCh.textContent=chl(cur);
-  tune(180);vid.loop=loops(w);vid.muted=true;vid.src='v/'+w.id+(full?'.mp4':'-loop.mp4');
+  tune(90);vid.loop=loops(w);vid.muted=true;vid.src='v/'+w.id+(full?'.mp4':'-loop.mp4');
   const p=vid.play();if(p)p.catch(()=>{});
 }
 vid.addEventListener('loadeddata',tuned);
@@ -1187,7 +1189,7 @@ function setCh(i,now){
   lcdTitle.textContent=Tw(w,'t');lcdRole.textContent=sub(w);ghost.textContent=w.h||w.x?'':num(i);
   port=!!w.v&&!mob;dev.classList.toggle('port',port);view.classList.toggle('pill',!!w.v&&mob);
   view.style.backgroundImage=(w.v&&mob)?'none':'url(p/'+w.id+'.jpg)';blur.style.backgroundImage='url(p/'+w.id+'.jpg)';
-  tune(port||dev.dataset.wasPort?420:240);dev.dataset.wasPort=port?'1':'';
+  tune(port||dev.dataset.wasPort?160:100,true);dev.dataset.wasPort=port?'1':'';
   clearTimeout(loadT);loadT=setTimeout(load,now?0:150);
 }
 function labels(){
@@ -1196,7 +1198,7 @@ function labels(){
 }
 function playSound(){
   if(cur<0)return;if(typeof labStop==='function')labStop();clearTimeout(loadT);sound=wantSound=true;rested=false;lastUser=performance.now();
-  const w=W[cur];audio();if(!isFull(w)){tune(240);vid.src='v/'+w.id+'.mp4'}else burst(200);vid.loop=false;vid.muted=false;
+  const w=W[cur];audio();if(!isFull(w)){tune(90);vid.src='v/'+w.id+'.mp4'}else burst(200);vid.loop=false;vid.muted=false;
   const p=vid.play();if(p)p.catch(()=>{vid.muted=true;vid.play().catch(()=>{})});
   dev.classList.add('live');labels();
 }
