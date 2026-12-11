@@ -727,6 +727,7 @@ html.land .work{padding:1.4rem 4vw 46vh 47vw}
 .work.making,.work.lab{background:none;z-index:auto;padding-top:11vh}
 .work.making::before,.work.lab::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:11vh}
 .work.making .lead,.work.lab .lead{max-width:34rem}
+.work.making .lead b{color:var(--ink);font-weight:500}
 .making .castp{max-width:34rem;margin:1.4rem 0 0}
 .cmph{display:flex;align-items:center;gap:.8rem;margin-top:1.5rem;max-width:34rem;color:var(--mut);line-height:1.6}
 .cmph i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f4f4f1;color:#0a0a0b;font:500 .8rem/1 "Geist Mono",monospace;font-style:normal;letter-spacing:.05em}
@@ -763,6 +764,7 @@ html.land .work{padding:1.4rem 4vw 46vh 47vw}
   /* en el caso Balay el monitor cruza a la derecha, con el tamaño de la portada, y el texto pasa a la izquierda; hay aire antes y después para que cruce sin tapar nada */
   #programacion{padding-bottom:28vh}
   .work.making{padding:14vh 56vw 28vh 4vw}
+  .work.making .h2{font-size:clamp(3rem,7.3vw,7.6rem)}
   .work.lab{padding-top:14vh}
   .work.making::before,.work.lab::before{margin-bottom:20vh}
 }
@@ -851,9 +853,9 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
   </section>
 
   <section class="work making" id="making">
-    <p class="eyebrow" data-en="Hybrid production · Balay case study">Producción híbrida · Caso Balay</p>
-    <h2 class="h2">No te rayes,<br>que no se raya</h2>
-    <p class="lead" data-en="An example of hybrid production: a real shoot with an actress and a set, and cats generated with AI. FAADA Award at Publifestival 2026.">Un ejemplo de producción híbrida: rodaje real con actriz y decorado, y gatos generados con IA. Premio FAADA en Publifestival 2026.</p>
+    <p class="eyebrow" data-en="Case study · Balay">Caso de estudio · Balay</p>
+    <h2 class="h2" data-en="Hybrid&lt;br>production">Producción<br>híbrida</h2>
+    <p class="lead" data-en="&lt;b>No te rayes, que no se raya.&lt;/b> A real shoot with an actress and a set, and cats generated with AI. FAADA Award at Publifestival 2026."><b>No te rayes, que no se raya.</b> Rodaje real con actriz y decorado, y gatos generados con IA. Premio FAADA en Publifestival 2026.</p>
     <p class="castp" data-en="&lt;b>With and without cats.&lt;/b> The actress does her take without a single cat on set: nobody has to talk twelve cats into sitting still. The cats are then generated with generative AI and composited in post over the live-action footage."><b>Con y sin gatos.</b> La actriz hace su toma sin un solo gato en plató: nadie tiene que convencer a doce gatos de quedarse quietos. Después los gatos se generan con IA generativa y se integran en postproducción sobre el rodaje real.</p>
     <p class="cmph mono"><i>‹ ›</i><span data-en="Drag the bar on the monitor · Left, what was shot · Right, the finished spot">Arrastra la barra del monitor · A la izquierda, lo que se rodó · A la derecha, el spot final</span></p>
     <div class="credits">
