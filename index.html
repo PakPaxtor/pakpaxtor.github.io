@@ -229,7 +229,7 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
 .suite li b{font:500 .7rem "Geist Mono",monospace;color:var(--hot);padding-top:.25rem}
 .suite .act{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
 .suite .ver{margin-top:1.1rem;color:var(--mut)}
-.shots{position:relative;height:clamp(420px,46vw,640px);perspective:1500px}
+.shots{--H:clamp(420px,46vw,min(70vh,760px));--w:min(56%,calc(var(--H)*.52));position:relative;height:var(--H);perspective:1500px}
 .shot{position:absolute;width:46%;border-radius:12px;overflow:hidden;background:#222;box-shadow:0 50px 90px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1);transform-origin:50% 50%}
 .shot img{display:block;width:100%;height:auto}
 .shot.a{left:6%;top:0;transform:rotateY(-24deg) rotateX(7deg) rotateZ(2deg) translateY(var(--sa,0px))}
@@ -695,9 +695,9 @@ html.cine-on{overflow:hidden}
 .svc li{display:grid;grid-template-columns:minmax(9rem,.8fr) 1.4fr;gap:.3rem 1.4rem;padding:.85rem 0;border-bottom:1px solid var(--line);align-items:baseline}
 .svc li b{font:500 1.02rem/1.25 "Archivo",system-ui,sans-serif}
 .svc li span{color:var(--mut);font-size:.92rem;line-height:1.45}
-.shot{width:56%}
+.shot{width:var(--w)}
 .shot.a{left:0;top:0;transform:rotateY(-12deg) rotateX(4deg) rotateZ(1deg) translateY(var(--sa,0px))}
-.shot.b{left:42%;top:13%;transform:rotateY(-12deg) rotateX(4deg) rotateZ(1deg) translateZ(70px) translateY(var(--sb,0px))}
+.shot.b{left:calc(var(--w)*.75);top:11%;transform:rotateY(-12deg) rotateX(4deg) rotateZ(1deg) translateZ(70px) translateY(var(--sb,0px))}
 @media (max-width:899px){
   .top>.lang{display:none}
   .top .cta{margin-left:auto}
@@ -882,9 +882,9 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
   <div class="about">
     <div class="rv">
       <p class="eyebrow" style="margin-bottom:1.4rem" data-en="The studio">El estudio</p>
-      <p class="say" data-en="&lt;b>I’m Pak Paxtor, film developer.&lt;/b> I develop stories with AI and code the tools to tell them."><b>Soy Pak Paxtor, film developer.</b> Desarrollo historias con IA y programo las herramientas para contarlas.</p>
-      <p class="bio lg" data-en="Sometimes the whole piece is mine. Other times I’m one part of a big project: the cats in an ad, the shots that couldn’t be filmed, a loop you can’t see.">A veces la pieza entera es mía. Otras soy una parte de un proyecto grande: los gatos de un anuncio, los planos que no se podían rodar, un bucle que no se nota.</p>
-      <p class="bio lg" data-en="I come from cinematography, and it shows: I look at a generated shot the way I look at one I filmed. I don’t replace creatives: I extend their reach.">Vengo de la dirección de fotografía, y se nota: miro un plano generado igual que uno rodado. No reemplazo creativos: amplifico su alcance.</p>
+      <p class="say" data-en="&lt;b>I’m Pak Paxtor.&lt;/b> At Paxtor Studio I direct advertising, music videos and fiction with AI."><b>Soy Pak Paxtor.</b> En Paxtor Studio dirijo publicidad, videoclips y ficción con IA.</p>
+      <p class="bio lg" data-en="I work with agencies and production companies, and I write and direct my own stories. What I enjoy most is tuning the detail that changes a whole scene: that half second someone takes to answer.">Trabajo con agencias y productoras, y escribo y dirijo mis propias historias. Lo que más me gusta es afinar el detalle que cambia una escena entera: ese medio segundo que tarda alguien en contestar.</p>
+      <p class="bio lg" data-en="I come from cinematography. Today I mix live action, 3D and generated imagery, depending on what each project needs. And I code: I note down what I miss while I work, and some of those notes end up as tools I use every day. That’s how AI Suite Pro, my Premiere plugin, was born.">Vengo de la dirección de fotografía. Hoy mezclo rodaje real, 3D e imagen generada, según lo que pida cada proyecto. Y programo: voy apuntando lo que echo en falta mientras trabajo, y algunas de esas notas acaban siendo herramientas que uso a diario. Así nació AI Suite Pro, mi plugin para Premiere.</p>
     </div>
     <div class="rv">
     <div class="stats">
@@ -921,7 +921,7 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
       <h3 class="hh" data-en="Talks">Charlas</h3>
       <p class="hp" data-en="On authorship and AI in professional film and advertising.">Sobre autoría e IA en el audiovisual profesional.</p>
       <ul class="hl">
-      <li><span class="mono y">29.09.2026</span><span class="w" data-en="Desarrollando historias (Developing stories)&lt;span>Birras Sintéticas · TV or not TV. A commission, a personal story and a universe of his own: an ad, a film and a music video.&lt;/span>">Desarrollando historias<span>Birras Sintéticas · TV or not TV. Un encargo, una historia personal y un universo propio: un anuncio, una película y un videoclip.</span></span><a href="https://pakpaxtor.github.io/pakpaxtor-showcase/" target="_blank" rel="noopener" data-en="See the slides ↗">Ver la presentación ↗</a></li>
+      <li><span class="mono y">29.09.2026</span><span class="w" data-en="Desarrollando historias (Developing stories)&lt;span>Birras Sintéticas · TV or not TV. A commission, a personal story and a universe of his own: an ad, a film and a music video.&lt;/span>">Desarrollando historias<span>Birras Sintéticas · TV or not TV. Un encargo, una historia personal y un universo propio: un anuncio, una película y un videoclip.</span></span><span class="tg mono" data-en="Talk">Charla</span></li>
       <li><span class="mono y">13.03.2025</span><span class="w" data-en="Birras Sintéticas Vol. 2&lt;span>Bastardo Hostel, Madrid.&lt;/span>">Birras Sintéticas Vol. 2<span>Bastardo Hostel, Madrid.</span></span><span class="tg mono" data-en="Talk">Charla</span></li>
       </ul>
     </div>
@@ -1000,18 +1000,15 @@ const LAB=[
  {g:'vid',id:'zarayclip',t:'En la oscuridad',k:'Videoclip · Zaray Vegas',d:'3:44',n:'El videoclip completo, dirigido por Pak Paxtor.'},
  {g:'fic',id:'suenos',t:'Sueños de un prompt · Granada',k:'Pieza onírica',d:'1:47',n:'Un sueño por la Alhambra y la Granada de las iglesias, de imagen en imagen.'},
  {g:'fic',id:'verano',t:'El último verano',k:'Cortometraje',d:'9:46',n:'Ficción sobre el archivo real de un campamento de 1995: todos los niños que salen están generados con IA.'},
- {g:'exp',s:'cine',id:'actionpak',t:'Action Pak',k:'Tráiler',d:'1:01',n:'El tráiler de una película de acción con Pak de protagonista.'},
+ {g:'fic',id:'actionpak',t:'Action Pak',k:'Tráiler',d:'1:01',n:'El tráiler de una película de acción con Pak de protagonista.'},
  {g:'exp',s:'modelo',id:'preguntas',t:'16 Questions, No Scripted Answers',k:'Conversación con el modelo',d:'8:17',n:'Dieciséis preguntas a Seedance 2.5 sin escribirle la respuesta: lo que se ve es lo que contestó.'},
- {g:'exp',s:'cont',id:'dopamina',t:'Dopamina',k:'Cambio de mundo',d:'0:26',n:'Un personaje pasa de un prado de plastilina a un callejón de neón sin cortar el plano.'},
  {g:'exp',s:'tm',id:'constantinopla',t:'Time Machine · Constantinopla, 1453',k:'Automatización · 2025',d:'1:45',n:'Constantinopla en 1453: guion, planos y montaje generados de forma automática.'},
  {g:'exp',s:'tm',id:'newyork',t:'Time Machine · Nueva York, 2050',k:'Automatización · 2025',d:'1:45',n:'El mismo sistema con otra fecha y otra ciudad: Nueva York en 2050.'},
  {g:'exp',s:'tm',id:'roma',t:'Time Machine · Roma, año 117',k:'Automatización · 2025',d:'1:45',n:'Roma en el año 117, generado de principio a fin por Time Machine a partir de la fecha y la ciudad.'}
 ];
-const GROUPS=[['vid','Videoclips','Malcolm Reed, Hazard Squad y Zaray Vegas son entidades artísticas del estudio. Las canciones son suyas; los videoclips los dirijo yo.','Music videos','Malcolm Reed, Hazard Squad and Zaray Vegas are artistic entities of the studio. The songs are theirs; I direct the music videos.'],['fic','Ficción','Cortos y piezas propias.','Fiction','Shorts and original pieces.'],['exp','Experimentos','¿Se puede pasar de un prado de plastilina a un callejón de neón sin cortar el plano? ¿Qué contesta Seedance si le hago dieciséis preguntas y no le escribo las respuestas? Aquí están las pruebas.','Experiments','Can you go from a clay meadow to a neon alley without cutting the shot? What does Seedance answer if I ask it sixteen questions and don’t write the answers? The tests are here.']];
+const GROUPS=[['vid','Videoclips','Malcolm Reed, Hazard Squad y Zaray Vegas son entidades artísticas del estudio. Las canciones son suyas; los videoclips los dirijo yo.','Music videos','Malcolm Reed, Hazard Squad and Zaray Vegas are artistic entities of the studio. The songs are theirs; I direct the music videos.'],['fic','Ficción','Cortos, tráilers y piezas propias.','Fiction','Shorts, trailers and original pieces.'],['exp','Experimentos','¿Qué contesta Seedance si le hago dieciséis preguntas y no le escribo las respuestas? ¿Puede un sistema hacer un documental él solo si le doy una fecha y una ciudad? Aquí están las pruebas.','Experiments','What does Seedance answer if I ask it sixteen questions and don’t write the answers? Can a system make a documentary on its own from a date and a city? The tests are here.']];
 const SUBS=[
- ['cine','Escenas y tráilers','Arranques, escenas y tráilers de películas que todavía no existen.','Scenes and trailers','Openings, scenes and trailers for films that don’t exist yet.'],
  ['modelo','Hablando con el modelo','Le pregunto directamente al modelo de vídeo y dejo que conteste.','Talking to the model','I ask the video model directly and let it answer.'],
- ['cont','Plano continuo','Un cambio de mundo entero dentro de una sola toma, sin un corte.','Continuous take','A whole change of world inside a single take, without a cut.'],
  ['tm','Time Machine','Automatización: le das una fecha y una ciudad y entrega un documental. Escribe el guion, genera los planos y los monta solo.','Time Machine','Automation: give it a date and a city and it delivers a documentary. It writes the script, generates the shots and edits them on its own.']
 ];
 /* inglés: solo lo que cambia respecto al español */
@@ -1031,7 +1028,6 @@ const EN={
  verano:{k:'Short film',n:'Fiction built on the real archive of a 1995 summer camp: every child on screen is generated with AI.'},
  actionpak:{k:'Trailer',n:'The trailer for an action film starring Pak.'},
  preguntas:{k:'Talking to the model',n:'Sixteen questions put to Seedance 2.5 with no answer written for it: what you see is what it replied.'},
- dopamina:{k:'World switch',n:'A character goes from a clay meadow to a neon alley without a cut.'},
  constantinopla:{t:'Time Machine · Constantinople, 1453',k:'Automation · 2025',n:'Constantinople in 1453: script, shots and edit generated automatically.'},
  newyork:{t:'Time Machine · New York, 2050',k:'Automation · 2025',n:'The same system with another date and another city: New York in 2050.'},
  roma:{t:'Time Machine · Rome, AD 117',k:'Automation · 2025',n:'Rome in AD 117, generated from start to finish by Time Machine from the date and the city.'}
@@ -1401,18 +1397,35 @@ function stepTarget(dir){
   if(k===0)return ()=>{lockUntil=stepUntil=performance.now()+900;scrollTo({top:0,behavior:RM?'auto':'smooth'})};
   return cur===b?goCase:()=>goRow(v[k-1]);
 }
-let whAcc=0,whLast=0,whLock=0,whT0=0;
+let whAcc=0,whLast=0,whLock=0,whT0=0,whSum=0,whN=0,whDir=0,whFree=false,whEnd=0;
+/* al acabar un giro largo, la página se coloca en la pieza que ha quedado más cerca */
+function whSettle(){
+  whFree=false;whAcc=whSum=whN=0;whLock=performance.now()+220;
+  if(mob||!spy()||zone.getBoundingClientRect().bottom<vh*1.02)return;
+  if(cmpOn)goCase();else if(cur>=0&&!rows[cur].hidden)goRow(cur);
+}
 addEventListener('wheel',e=>{
   if(mob||e.ctrlKey||e.metaKey||e.shiftKey||!cine.hidden||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
+  const now=performance.now();
+  /* giro largo en marcha: scroll normal del navegador, sin frenos */
+  if(whFree){whLast=now;lastUser=now;clearTimeout(whEnd);whEnd=setTimeout(whSettle,190);return}
   const zr=zone.getBoundingClientRect();if(zr.bottom<vh*1.02)return;
   const dir=e.deltaY>0?1:-1,go=stepTarget(dir);if(!go)return;
+  const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?vh:1),notch=Math.abs(d)>=50;
+  if(now-whLast>240||whDir!==dir){whAcc=0;whSum=0;whN=0}
+  whDir=dir;whLast=now;whSum+=Math.abs(d);if(notch)whN++;
+  /* cuatro clics de rueda seguidos, o un empujón largo de trackpad, es querer ir rápido */
+  if(whN>=4||whSum>=1500){
+    whFree=true;lockUntil=0;stepUntil=0;lastUser=now;
+    scrollTo({top:scrollY,behavior:'auto'});
+    clearTimeout(whEnd);whEnd=setTimeout(whSettle,190);return;
+  }
   e.preventDefault();
-  const now=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?vh:1),notch=Math.abs(d)>=50;
   /* tras un paso se ignora el resto del gesto: la inercia del trackpad o un segundo clic de rueda sin querer */
-  if(now<whLock){if(!notch)whLock=Math.min(whT0+1400,Math.max(whLock,now+110));whLast=now;return}
-  if(now-whLast>240||Math.sign(whAcc)!==dir)whAcc=0;whLast=now;whAcc+=d;
+  if(now<whLock){if(!notch)whLock=Math.min(whT0+1400,Math.max(whLock,now+110));return}
+  whAcc+=d;
   if(Math.abs(whAcc)<36)return;
-  whAcc=0;whT0=now;whLock=now+(notch?380:650);lastUser=now;go();
+  whAcc=0;whT0=now;whLock=now+(notch?300:600);lastUser=now;go();
 },{passive:false});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
