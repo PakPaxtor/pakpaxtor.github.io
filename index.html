@@ -229,7 +229,7 @@ h1,h2,h3,p,figure,ol,ul{margin:0}
 .suite li b{font:500 .7rem "Geist Mono",monospace;color:var(--hot);padding-top:.25rem}
 .suite .act{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
 .suite .ver{margin-top:1.1rem;color:var(--mut)}
-.shots{--H:clamp(420px,46vw,min(70vh,760px));--w:min(56%,calc(var(--H)*.52));position:relative;height:var(--H);perspective:1500px}
+.shots{position:relative;aspect-ratio:1/1.04;min-height:clamp(420px,46vw,640px);perspective:1500px}
 .shot{position:absolute;width:46%;border-radius:12px;overflow:hidden;background:#222;box-shadow:0 50px 90px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1);transform-origin:50% 50%}
 .shot img{display:block;width:100%;height:auto}
 .shot.a{left:6%;top:0;transform:rotateY(-24deg) rotateX(7deg) rotateZ(2deg) translateY(var(--sa,0px))}
@@ -564,7 +564,7 @@ body{font-family:"Archivo",system-ui,sans-serif}
   .cell.big .ms{aspect-ratio:16/9;flex:none}
   .cell .go{opacity:1;transform:none}
   .making .cols{grid-template-columns:1fr;gap:2rem}
-  .shots{height:118vw;max-height:620px;order:-1}
+  .shots{height:118vw;max-height:620px;aspect-ratio:auto;min-height:0;order:-1}
   .cards{grid-template-columns:1fr}
   .cv li,.talks li{grid-template-columns:1fr;gap:.25rem}
   .extra{grid-template-columns:1fr}
@@ -695,9 +695,9 @@ html.cine-on{overflow:hidden}
 .svc li{display:grid;grid-template-columns:minmax(9rem,.8fr) 1.4fr;gap:.3rem 1.4rem;padding:.85rem 0;border-bottom:1px solid var(--line);align-items:baseline}
 .svc li b{font:500 1.02rem/1.25 "Archivo",system-ui,sans-serif}
 .svc li span{color:var(--mut);font-size:.92rem;line-height:1.45}
-.shot{width:var(--w)}
+.shot{width:56%}
 .shot.a{left:0;top:0;transform:rotateY(-12deg) rotateX(4deg) rotateZ(1deg) translateY(var(--sa,0px))}
-.shot.b{left:calc(var(--w)*.75);top:11%;transform:rotateY(-12deg) rotateX(4deg) rotateZ(1deg) translateZ(70px) translateY(var(--sb,0px))}
+.shot.b{left:42%;top:11%;transform:rotateY(-12deg) rotateX(4deg) rotateZ(1deg) translateZ(70px) translateY(var(--sb,0px))}
 @media (max-width:899px){
   .top>.lang{display:none}
   .top .cta{margin-left:auto}
@@ -847,7 +847,7 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
   <section class="work" id="programacion">
     <p class="eyebrow" id="progEye">Programación</p>
     <h2 class="h2" data-en="Advertising">Publicidad</h2>
-    <p class="lead" data-en="Spots and campaigns for brands and agencies. Scroll to move from piece to piece, or click one: the full ad plays on the monitor. Press “Sound” to hear it.">Spots y campañas para marcas y agencias. Baja para pasar de pieza o pulsa una: el anuncio entero se ve en el monitor. Con «Sonido» se oye.</p>
+    <p class="lead" data-en="Spots and campaigns for brands and agencies. Scroll down or click a piece to watch it in full on the monitor.">Spots y campañas para marcas y agencias. Baja o pulsa una pieza para verla entera en el monitor.</p>
     <ol class="guide" id="guide"></ol>
     <p class="hint mono" data-en="← → change piece · “Sound” plays it in full">← → cambian de pieza · «Sonido» la pone entera</p>
   </section>
@@ -859,7 +859,7 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
     <p class="castp" data-en="&lt;b>With and without cats.&lt;/b> The actress does her take without a single cat on set: nobody has to talk twelve cats into sitting still. The cats are then generated with generative AI and composited in post over the live-action footage."><b>Con y sin gatos.</b> La actriz hace su toma sin un solo gato en plató: nadie tiene que convencer a doce gatos de quedarse quietos. Después los gatos se generan con IA generativa y se integran en postproducción sobre el rodaje real.</p>
     <p class="cmph mono"><i>‹ ›</i><span data-en="Drag the bar on the monitor · Left, what was shot · Right, the finished spot">Arrastra la barra del monitor · A la izquierda, lo que se rodó · A la derecha, el spot final</span></p>
     <div class="credits">
-      <div data-en="&lt;span>My role&lt;/span>AI consulting in pre-production and generation of the cats"><span>Mi papel</span>Consultoría de IA en preproducción y generación de los gatos</div>
+      <div data-en="&lt;span>My role&lt;/span>Hybrid workflow design and AI generation of the cats"><span>Mi papel</span>Diseño del flujo híbrido y generación de los gatos con IA</div>
       <div><span data-en="Client">Cliente</span>Balay</div>
       <div class="cz"><span data-en="Agency">Agencia</span>Sra. Rushmore</div>
       <div class="cz"><span data-en="Production">Producción</span>Attic Films</div>
@@ -986,7 +986,7 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
 const XL='<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9.5 2H14v4.5M6.5 14H2V9.5M14 2 9 7M2 14l5-5"/></svg>';
 const W=[
  {id:'reel',h:1,col:'#e0b23a',s:'Reel',c:'Paxtor Studio',t:'Reel AI',k:'Reel',r:'Paxtor Studio',d:'0:54',n:'Menos de un minuto con lo mejor del estudio.'},
- {id:'balay',y:'2026',col:'#5d8fd0',s:'Balay',c:'Balay × Sra. Rushmore',t:'No te rayes, que no se raya',k:'Spot',r:'Consultoría de IA y generación',cr:[['Cliente','Balay'],['Agencia','Sra. Rushmore'],['Producción','Attic Films'],['Dirección','César Conti'],['Post','Sinedie']],d:'0:20',n:'Producción híbrida. Los gatos están hechos con IA generativa e integrados sobre rodaje real. Premio FAADA en Publifestival 2026. Más abajo está el paso a paso.'},
+ {id:'balay',y:'2026',col:'#5d8fd0',s:'Balay',c:'Balay × Sra. Rushmore',t:'No te rayes, que no se raya',k:'Spot',r:'Diseño de flujo híbrido y generación de IA',cr:[['Cliente','Balay'],['Agencia','Sra. Rushmore'],['Producción','Attic Films'],['Dirección','César Conti'],['Post','Sinedie']],d:'0:20',n:'Producción híbrida. Los gatos están hechos con IA generativa e integrados sobre rodaje real. Premio FAADA en Publifestival 2026. Más abajo está el paso a paso.'},
  {cr:[['Cliente','Izertis'],['Agencia','ProudMary'],['Producción','Sinedie']],id:'izertis2',y:'2026',col:'#d9903a',s:'Izertis',c:'Izertis × ProudMary',t:'Trust AI · El cumpleaños',k:'Spot',r:'Dirección creativa e IA',d:'0:29',n:'La campaña del astronauta, hecha con Sinedie para ProudMary Agency. Aquí llega a casa a tiempo de soplar las velas.'},
  {cr:[['Cliente','Izertis'],['Agencia','ProudMary'],['Producción','Sinedie']],id:'izertis',y:'2026',col:'#c4634a',s:'Izertis',c:'Izertis × ProudMary',t:'Trust AI · La cancha',k:'Spot',r:'Dirección creativa e IA',d:'0:10',n:'El mismo astronauta, ahora en la pista del barrio.'},
  {id:'ing',y:'2025',col:'#10b3a8',s:'ING',c:'ING × Sra. Rushmore',t:'Un pasito por delante',k:'Spot',r:'Lead AI Artist',cr:[['Cliente','ING'],['Agencia','Sra. Rushmore'],['Producción','Bosalay'],['Dirección','Tomás Peña'],['Post','Serena']],d:'0:20',n:'Generé todos los planos de IA del spot, desde las imágenes con textura VHS hasta las de acabado cinematográfico.'},
@@ -1014,7 +1014,7 @@ const SUBS=[
 /* inglés: solo lo que cambia respecto al español */
 const EN={
  reel:{n:'Under a minute with the best of the studio.'},
- balay:{r:'AI consulting and generation',n:'Hybrid production. The cats are made with generative AI and composited over live action. FAADA Award at Publifestival 2026. The step-by-step is further down.'},
+ balay:{r:'Hybrid workflow design and AI generation',n:'Hybrid production. The cats are made with generative AI and composited over live action. FAADA Award at Publifestival 2026. The step-by-step is further down.'},
  izertis2:{t:'Trust AI · The birthday',r:'Creative direction and AI',n:'The astronaut campaign, made with Sinedie for ProudMary Agency. Here he gets home in time to blow out the candles.'},
  izertis:{t:'Trust AI · The court',r:'Creative direction and AI',n:'The same astronaut, now at the neighbourhood court.'},
  ing:{n:'I generated every AI shot in the spot, from the VHS-textured images to the ones with a cinema finish.'},
