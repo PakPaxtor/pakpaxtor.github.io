@@ -1397,35 +1397,30 @@ function stepTarget(dir){
   if(k===0)return ()=>{lockUntil=stepUntil=performance.now()+900;scrollTo({top:0,behavior:RM?'auto':'smooth'})};
   return cur===b?goCase:()=>goRow(v[k-1]);
 }
-let whAcc=0,whLast=0,whLock=0,whT0=0,whSum=0,whN=0,whDir=0,whFree=false,whEnd=0;
-/* al acabar un giro largo, la página se coloca en la pieza que ha quedado más cerca */
-function whSettle(){
-  whFree=false;whAcc=whSum=whN=0;whLock=performance.now()+220;
-  if(mob||!spy()||zone.getBoundingClientRect().bottom<vh*1.02)return;
-  if(cmpOn)goCase();else if(cur>=0&&!rows[cur].hidden)goRow(cur);
-}
+let whAcc=0,whLast=0,whLock=0,whT0=0,whN=0,whDir=0,whBase=0,whWheel=true,whStep=0,whMark=5;
 addEventListener('wheel',e=>{
   if(mob||e.ctrlKey||e.metaKey||e.shiftKey||!cine.hidden||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
-  const now=performance.now();
-  /* giro largo en marcha: scroll normal del navegador, sin frenos */
-  if(whFree){whLast=now;lastUser=now;clearTimeout(whEnd);whEnd=setTimeout(whSettle,190);return}
   const zr=zone.getBoundingClientRect();if(zr.bottom<vh*1.02)return;
   const dir=e.deltaY>0?1:-1,go=stepTarget(dir);if(!go)return;
-  const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?vh:1),notch=Math.abs(d)>=50;
-  if(now-whLast>240||whDir!==dir){whAcc=0;whSum=0;whN=0}
-  whDir=dir;whLast=now;whSum+=Math.abs(d);if(notch)whN++;
-  /* cuatro clics de rueda seguidos, o un empujón largo de trackpad, es querer ir rápido */
-  if(whN>=4||whSum>=1500){
-    whFree=true;lockUntil=0;stepUntil=0;lastUser=now;
-    scrollTo({top:scrollY,behavior:'auto'});
-    clearTimeout(whEnd);whEnd=setTimeout(whSettle,190);return;
-  }
   e.preventDefault();
+  const now=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?vh:1),ad=Math.abs(d),notch=ad>=50;
+  /* un gesto son eventos seguidos en la misma dirección; se cuentan sus clics de rueda */
+  if(now-whLast>260||whDir!==dir){whAcc=0;whN=0;whBase=0;whWheel=true;whMark=5}
+  whDir=dir;whLast=now;
+  if(!notch)whWheel=false;
+  else{
+    if(!whBase||ad<whBase-1)whBase=ad;
+    const m=ad/whBase;if(Math.abs(m-Math.round(m))>.06)whWheel=false;
+    whN+=Math.max(1,Math.round(m));
+  }
+  /* giro largo de rueda: a partir del séptimo clic seguido, cada dos clics pasa otra pieza.
+     Nunca se suelta el scroll ni se vuelve atrás: son los mismos pasos, más seguidos */
+  if(whWheel&&whN>=7&&now-whStep>=90&&whN-whMark>=2){whMark=whN;whStep=whT0=now;whLock=now+380;lastUser=now;go();return}
   /* tras un paso se ignora el resto del gesto: la inercia del trackpad o un segundo clic de rueda sin querer */
   if(now<whLock){if(!notch)whLock=Math.min(whT0+1400,Math.max(whLock,now+110));return}
   whAcc+=d;
   if(Math.abs(whAcc)<36)return;
-  whAcc=0;whT0=now;whLock=now+(notch?300:600);lastUser=now;go();
+  whAcc=0;whT0=whStep=now;whMark=Math.max(whN,5);whLock=now+(notch?380:650);lastUser=now;go();
 },{passive:false});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
