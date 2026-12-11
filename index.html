@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Paxtor Studio: publicidad, videoclips y ficción con IA, por Pak Paxtor, film developer.">
+<meta name="description" content="Paxtor Studio: publicidad, videoclips y ficción con IA, dirigidos por Pak Paxtor.">
 <meta property="og:title" content="Paxtor Studio · Publicidad y cine con IA">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pakpaxtor.github.io/">
@@ -12,7 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23060607'/%3E%3Cpath d='M20 50V14h15c8 0 13 4.600 13 12s-5 12-13 12h-6v12zm9-19.500h5c3 0 4.800-1.600 4.800-4.500S37 21.500 34 21.500h-5z' fill='%23f4f4f1'/%3E%3C/svg%3E">
-<meta property="og:description" content="Publicidad, videoclips y ficción con IA, por Pak Paxtor, film developer.">
+<meta property="og:description" content="Publicidad, videoclips y ficción con IA, dirigidos por Pak Paxtor.">
 <title>Paxtor Studio · Publicidad y cine con IA</title>
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -625,6 +625,9 @@ html.cine-on{overflow:hidden}
 /* estudio: bio, premios, charlas y marcas */
 .about .bio{margin-top:1.3rem;max-width:38rem;color:#b4b4b8;font-size:1.02rem;line-height:1.55}
 .about .bio i{font-style:italic;color:var(--ink)}
+.about .pts{list-style:none;padding:0;margin-top:clamp(1.6rem,3vw,2.4rem);max-width:40rem;border-top:1px solid var(--line)}
+.about .pts li{padding:.95rem 0;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,1.35vw,1.22rem);line-height:1.4;color:#c9c9c5;text-wrap:pretty}
+.about .pts li:last-child{color:var(--ink);font-weight:500}
 .honors{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2.5rem,5vw,5vw);margin-top:clamp(3.5rem,8vw,7rem);align-items:start}
 .hh{font-family:var(--disp);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,5.6vw,5rem);line-height:.9}
 .hp{margin-top:.8rem;color:var(--mut);max-width:30rem}
@@ -872,11 +875,14 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
   <div class="about">
     <div class="rv">
       <p class="eyebrow" style="margin-bottom:1.4rem" data-en="The studio">El estudio</p>
-      <p class="say" data-en="&lt;b>I’m Pak Paxtor, film developer.&lt;/b> I tell stories with AI and code the tools I need to tell them."><b>Soy Pak Paxtor, film developer.</b> Cuento historias con IA y programo las herramientas que me hacen falta para contarlas.</p>
-      <p class="bio" data-en="Paxtor Studio is my studio: here I direct, generate, edit and finish, from script to master. I come from cinematography: I was director of photography and colourist on documentaries and branded content for the BBC and Amazon. That is why I look at a generated shot the way I look at one I filmed: if the light isn’t telling you anything, it’s out.">Paxtor Studio es mi estudio: aquí dirijo, genero, monto y posproduzco, del guion al máster. Vengo de la dirección de fotografía: fui director de fotografía y colorista en documentales y branded content para BBC y Amazon. Por eso miro un plano generado igual que uno rodado: si la luz no cuenta nada, no entra.</p>
-      <p class="bio" data-en="This isn’t my first change of format. From 2013 to 2018 I ran Xperience360, where we shot 360 video and virtual reality for Telefónica, Yamaha and the Spanish national football team, with agencies like Wysiwyg and Publicis, and released the first app with a VR experience in Spain, awarded at Inspirational 2014. AI feels the same as it did then: I want to be where the technology doesn’t have a manual yet.">No es mi primer cambio de formato. Entre 2013 y 2018 dirigí Xperience360, donde rodamos en 360 y realidad virtual para Telefónica, Yamaha y la selección española de fútbol, con agencias como Wysiwyg y Publicis, y sacamos la primera app con una experiencia de VR en España, premiada en Inspirational 2014. Con la IA me pasa lo mismo que entonces: quiero estar donde la tecnología todavía no tiene manual.</p>
-      <p class="bio" data-en="Today I work with agencies and production companies on campaigns for brands like Magnum, KFC, ING, Balay and Atlético de Madrid: some generated end to end, others hybrid over live action. I don’t replace creatives: I extend their reach.">Hoy trabajo con agencias y productoras en campañas para marcas como Magnum, KFC, ING, Balay o el Atlético de Madrid: unas generadas de principio a fin, otras híbridas sobre rodaje real. No reemplazo creativos: amplifico su alcance.</p>
-      <p class="bio" data-en="Between commissions I make my own work: music videos, characters, experiments and a short film, &lt;i>El último verano&lt;/i>. What I learn on each piece ends up as a tool: AI Suite Pro, my plugin for Premiere, and the ones I use to write, shoot and keep continuity across my films.">Entre encargo y encargo hago lo mío: videoclips, personajes, experimentos y un cortometraje, <i>El último verano</i>. Lo que aprendo en cada pieza acaba convertido en herramienta: AI Suite Pro, mi plugin para Premiere, y las que uso para escribir, rodar y mantener la continuidad de mis películas.</p>
+      <p class="say" data-en="&lt;b>I’m Pak Paxtor.&lt;/b> I was a director of photography. Now I shoot with AI, and I still set the light."><b>Soy Pak Paxtor.</b> Fui director de fotografía. Ahora ruedo con IA, y la luz la sigo poniendo yo.</p>
+      <ul class="pts">
+        <li data-en="Ads, music videos and fiction, from script to master.">Anuncios, videoclips y ficción, del guion al máster.</li>
+        <li data-en="For Magnum, KFC, ING, Balay and Atlético de Madrid, alongside their agencies and production companies.">Para Magnum, KFC, ING, Balay o el Atlético de Madrid, de la mano de sus agencias y productoras.</li>
+        <li data-en="When a tool is missing, I build it: that’s how AI Suite Pro was born.">Si falta una herramienta, la programo: así nació AI Suite Pro.</li>
+        <li data-en="Before this came 360 video and virtual reality. I like to arrive while the technology still has no manual.">Antes fueron el 360 y la realidad virtual. Me gusta llegar cuando la tecnología aún no tiene manual.</li>
+        <li data-en="I don’t replace creatives: I extend their reach.">No reemplazo creativos: amplifico su alcance.</li>
+      </ul>
     </div>
     <div class="rv">
     <div class="stats">
