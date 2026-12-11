@@ -1115,9 +1115,9 @@ $('#progEye').textContent=T('Campañas · 01 a ','Campaigns · 01 to ')+pad(ADS)
 $('#tr').innerHTML=[...BRANDS,...BRANDS].map(b=>'<span>'+b+'</span>').join('');$('#heroClients').innerHTML=BRANDS.map(b=>'<span>'+b+'</span>').join('');$('#bw').innerHTML=BRANDS.map((b,i)=>'<span>'+b+(i<BRANDS.length-1?'<i>/</i>':'')+'</span>').join(' ');
 
 let cur=-1,sound=false,wantSound=false,rested=false,lastUser=-1e9,lockUntil=0,loadT=0,manual=false,port=false,mob=false,land=false,zoneOn=true,lastZap=0;
-let vw=0,vh=0,heroH=1,bandH=300,G={};const heroCopy=$('.hero-copy'),heroCl=$('.hero-clients');
+let vw=0,vh=0,heroH=1,bandH=300,navH=64,G={};const heroCopy=$('.hero-copy'),heroCl=$('.hero-clients');
 function layout(){
-  vw=dock.clientWidth;vh=dock.clientHeight;heroH=hero.offsetHeight;mob=vw<900;
+  vw=dock.clientWidth;vh=dock.clientHeight;heroH=hero.offsetHeight;mob=vw<900;navH=$('.top').offsetHeight;
   land=mob&&vw>vh&&vh<=540;root.classList.toggle('land',land);
   if(land){
     const nh=$('.top').offsetHeight,cy=nh+(vh-nh)/2,h={x:vw/2,y:cy,s:Math.min(vw*.96/760,(vh-nh-8)/480)},d={x:vw*.235,y:cy,s:Math.min(vw*.42/760,(vh-nh-16)/480)};
@@ -1255,10 +1255,20 @@ function step(dir){const v=pool();if(!v.length)return cur;let k=v.indexOf(cur);i
 const spyY=()=>mob?bandH+(vh-bandH)*.4:vh*.5;
 const prog=()=>clamp(scrollY/(land?vh*.6:mob?Math.max(60,G.hero.y-G.dock.y):heroH*.92),0,1);
 const spy=()=>scrollY>heroH*.55;
+/* dónde se para la página en cada pieza: la fila a la altura del monitor y, si es la primera de un bloque, con su rótulo a la vista.
+   Se descuenta lo que ocupan las fichas abiertas de más arriba, porque se cierran al cambiar */
+const bods=rows.map(r=>r.querySelector('.row-b')),leadOf=[];
+{const f=visible()[0];if(f!=null)leadOf[f]=$('#progEye');
+ $$('#wall .guide').forEach((ol,k)=>{const r=ol.querySelector('.row');if(!r)return;let l=null,p=ol.previousElementSibling;while(p&&(p.classList.contains('subh')||p.classList.contains('grp-h'))){l=p;p=p.previousElementSibling}if(k===0)l=$('#laboratorio .eyebrow');if(l)leadOf[+r.dataset.i]=l})}
+const bodyAbove=i=>{let h=0;for(let j=0;j<i;j++)if(rows[j]&&!rows[j].hidden)h+=bods[j].offsetHeight;return h};
+function rowY(i){
+  const b=heads[i].getBoundingClientRect(),L=leadOf[i];let y=scrollY+b.top+b.height/2-spyY();
+  if(L&&!mob)y=Math.max(Math.min(y,scrollY+L.getBoundingClientRect().top-navH-28),scrollY+b.bottom+28-vh);
+  return Math.max(0,y-bodyAbove(i));
+}
+let stepUntil=0;
 function goRow(i){
-  const b=heads[i].getBoundingClientRect();let y=scrollY+b.top+b.height/2-spyY();
-  if(cur>=0&&cur<i&&!rows[cur].hidden)y-=rows[cur].querySelector('.row-b').offsetHeight;
-  lockUntil=performance.now()+1100;setCh(i,true);
+  const y=rowY(i);lockUntil=performance.now()+1100;stepUntil=performance.now()+800;setCh(i,true);
   scrollTo({top:y,behavior:RM?'auto':'smooth'});
 }
 /* en la lista, entre el último anuncio y la primera pieza del laboratorio está el caso Balay */
@@ -1320,7 +1330,8 @@ function frame(now){
         const cb=caseEl.getBoundingClientRect();
         if(cb.top+vh*.03<y&&cb.bottom>y){if(!cmpOn)cmpEnter()}
         else{heads.forEach((h,i)=>{if(rows[i].hidden)return;const r=h.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=i}});
-        if(best>=0&&best!==cur)setCh(best)}
+        /* con un poco de margen: no cambia hasta que la otra pieza está claramente más cerca */
+        if(best>=0&&best!==cur){let dc=1e9;if(cur>=0&&!rows[cur].hidden){const r=heads[cur].getBoundingClientRect();dc=Math.abs(r.top+r.height/2-y)}if(bd+34<dc)setCh(best)}}
       }
     }
   }else if(cmpOn){setCh(lastCh,true)
@@ -1379,12 +1390,42 @@ function cmpEnter(){
   if(!cmpSeen&&!RM){cmpSeen=true;setTimeout(cmpHint,700)}
 }
 function cmpExit(){if(!cmpOn)return;cmpOn=false;cmpv.hidden=true;dev.classList.remove('cmpm');caseEl.classList.remove('on');cmpPause()}
+/* el caso se para con todo su texto a la vista, centrado si cabe */
+function caseY(){
+  const a=caseEl.querySelector('.eyebrow').getBoundingClientRect(),z=caseEl.querySelector('.credits').getBoundingClientRect(),h=z.bottom-a.top;
+  const top=mob?bandH+26:(h<vh-navH-56?navH+(vh-navH-h)/2:navH+28);
+  return Math.max(0,scrollY+a.top-top-bodyAbove(W.findIndex(w=>w.x)));
+}
 function goCase(){
-  const b=caseEl.getBoundingClientRect();let y=scrollY+b.top+Math.min(b.height*.4,vh*.3)-spyY();
-  if(cur>=0&&!rows[cur].hidden&&rows[cur].getBoundingClientRect().top<b.top)y-=rows[cur].querySelector('.row-b').offsetHeight;
-  lockUntil=performance.now()+1100;cmpEnter();
+  const y=caseY();lockUntil=performance.now()+1100;stepUntil=performance.now()+800;cmpEnter();
   scrollTo({top:y,behavior:RM?'auto':'smooth'});
 }
+/* rueda y trackpad: dentro de la zona del monitor cada gesto avanza una pieza, ni se queda a medias ni se salta dos */
+function stepTarget(dir){
+  const v=visible();if(!v.length)return null;
+  if(!spy())return dir>0?()=>goRow(v[0]):null;
+  const lab=v.filter(i=>W[i].x),ads=v.filter(i=>!W[i].x),a=ads[ads.length-1],b=lab[0],moving=performance.now()<stepUntil;
+  if(cmpOn){const off=moving?0:scrollY-caseY();return dir>0?(off<-90?goCase:b!=null?()=>goRow(b):null):(off>90?goCase:a!=null?()=>goRow(a):null)}
+  if(cur<0||rows[cur].hidden)return null;
+  const off=moving?0:scrollY-rowY(cur),k=v.indexOf(cur);
+  if(dir>0){if(off<-90)return ()=>goRow(cur);if(k===v.length-1)return null;return cur===a?goCase:()=>goRow(v[k+1])}
+  if(off>90)return ()=>goRow(cur);
+  if(k===0)return ()=>{lockUntil=stepUntil=performance.now()+900;scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+  return cur===b?goCase:()=>goRow(v[k-1]);
+}
+let whAcc=0,whLast=0,whLock=0,whT0=0;
+addEventListener('wheel',e=>{
+  if(mob||e.ctrlKey||e.metaKey||e.shiftKey||!cine.hidden||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
+  const zr=zone.getBoundingClientRect();if(zr.bottom<vh*1.02)return;
+  const dir=e.deltaY>0?1:-1,go=stepTarget(dir);if(!go)return;
+  e.preventDefault();
+  const now=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?vh:1),notch=Math.abs(d)>=50;
+  /* tras un paso se ignora el resto del gesto: la inercia del trackpad o un segundo clic de rueda sin querer */
+  if(now<whLock){if(!notch)whLock=Math.min(whT0+1400,Math.max(whLock,now+110));whLast=now;return}
+  if(now-whLast>240||Math.sign(whAcc)!==dir)whAcc=0;whLast=now;whAcc+=d;
+  if(Math.abs(whAcc)<36)return;
+  whAcc=0;whT0=now;whLock=now+(notch?380:650);lastUser=now;go();
+},{passive:false});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
