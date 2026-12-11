@@ -770,6 +770,54 @@ html.land .work{padding:1.4rem 4vw 46vh 47vw}
 }
 html.land .work.making,html.land .work.lab{padding-top:1.4rem}
 html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
+/* El estudio como hoja de créditos: rótulo fijo a la izquierda, contenido a la derecha, una línea fina entre bloques */
+.studio{padding-top:clamp(3.5rem,8vw,7rem)}
+.studio .blk{display:grid;grid-template-columns:minmax(10rem,3fr) 9fr;gap:1.6rem 4vw;padding:clamp(2.4rem,4.8vw,4.4rem) 0;border-top:1px solid var(--line);align-items:start}
+.studio .blk:last-child{padding-bottom:0}
+.studio .rail{position:sticky;top:5.8rem;display:grid;gap:.8rem;align-self:start}
+.studio .rail h3{font-family:var(--disp);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(2rem,3.4vw,3.2rem);line-height:.88}
+.studio .rail p:not(.eyebrow){color:var(--mut);font-size:.92rem;line-height:1.45;max-width:15rem}
+.studio .body{min-width:0;display:block}
+.studio .about .say{font:500 clamp(1.9rem,3.8vw,3.6rem)/1.05 "Archivo",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance;color:#8f8f8b;max-width:24ch}
+.studio .about .say b{color:var(--ink);font-weight:500}
+.studio .bios{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem clamp(1.6rem,3.4vw,3.4rem);margin-top:clamp(1.8rem,3.4vw,3rem);max-width:62rem}
+.studio .bios .bio{margin:0;max-width:none}
+.studio .stats{grid-template-columns:repeat(4,1fr);border:0}
+.studio .stats div{padding:0 1.2rem 0 1.5rem;border:0;border-left:1px solid var(--line)}
+.studio .stats div:first-child{padding-left:0;border-left:0}
+.studio .stats b{font-size:clamp(3.4rem,7.8vw,7.6rem);line-height:.8;font-variant-numeric:tabular-nums}
+.studio .stats span{margin-top:1rem;font-size:.9rem;line-height:1.4;max-width:13rem}
+.studio .svc{margin:0}
+.studio .svc ul{margin:0;border-top:0}
+.studio .svc li{grid-template-columns:2.6rem minmax(14rem,1.3fr) 1fr;gap:.4rem 1.6rem;padding:1.05rem 0;transition:opacity .3s}
+.studio .svc li i{font-style:normal;color:var(--mut)}
+.studio .svc li b,.studio .hl .w{font-family:var(--disp);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.5vw,2.3rem);line-height:.95;letter-spacing:0}
+.studio .svc li span{font-size:.95rem}
+.studio .hl{margin:0;border-top:0}
+.studio .hl li{grid-template-columns:5.6rem 1fr auto;padding:1.15rem 0}
+.studio .hl .w span{margin-top:.55rem;font:400 .95rem/1.45 "Archivo",system-ui,sans-serif;font-stretch:100%;text-transform:none;max-width:40rem}
+.studio .hl .tg{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.studio .svc li:first-child,.studio .hl li:first-child{padding-top:0}
+.studio .svc li:last-child,.studio .hl li:last-child{border-bottom:0;padding-bottom:0}
+.studio .bw{margin-top:0;font-size:clamp(1.9rem,4.1vw,3.9rem)}
+.studio .bw.sm{margin-top:.9rem;font-size:clamp(1.25rem,2.3vw,2.1rem)}
+.studio .agn{margin-top:clamp(1.8rem,3vw,2.6rem)}
+.studio .bw span{transition:color .25s}
+@media (hover:hover){
+  .studio .svc ul:hover li:not(:hover){opacity:.32}
+  .studio .bw:hover span:not(:hover){color:#38383b}
+}
+@media (max-width:899px){
+  .studio .blk{grid-template-columns:1fr;gap:1.3rem}
+  .studio .rail{position:static}
+  .studio .bios{grid-template-columns:1fr}
+  .studio .stats{grid-template-columns:1fr 1fr;gap:1.8rem 0}
+  .studio .stats div:nth-child(odd){padding-left:0;border-left:0}
+  .studio .stats b{font-size:clamp(3.4rem,19vw,5.4rem)}
+  .studio .svc li{grid-template-columns:2.2rem 1fr}
+  .studio .svc li span{grid-column:2}
+  .studio .hl li{grid-template-columns:1fr;gap:.4rem}
+}
 </style>
 </head>
 <body>
@@ -878,38 +926,60 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
 
 <div class="ticker" aria-label="Marcas" data-en-aria-label="Brands"><div class="tr" id="tr"></div></div>
 
-<section class="sec" id="estudio">
-  <div class="about">
-    <div class="rv">
-      <p class="eyebrow" style="margin-bottom:1.4rem" data-en="The studio">El estudio</p>
+<section class="sec studio" id="estudio">
+  <div class="blk rv">
+    <div class="rail">
+      <p class="eyebrow">01 / 06</p>
+      <h3 data-en="The studio">El estudio</h3>
+    </div>
+    <div class="body about">
       <p class="say" data-en="&lt;b>I’m Pak Paxtor.&lt;/b> At Paxtor Studio I direct advertising, music videos and fiction with AI."><b>Soy Pak Paxtor.</b> En Paxtor Studio dirijo publicidad, videoclips y ficción con IA.</p>
-      <p class="bio lg" data-en="I work with agencies and production companies, and I write and direct my own stories. What I enjoy most is tuning the detail that changes a whole scene: that half second someone takes to answer.">Trabajo con agencias y productoras, y escribo y dirijo mis propias historias. Lo que más me gusta es afinar el detalle que cambia una escena entera: ese medio segundo que tarda alguien en contestar.</p>
-      <p class="bio lg" data-en="I come from cinematography. Today I mix live action, 3D and generated imagery, depending on what each project needs. And I code: I note down what I miss while I work, and some of those notes end up as tools I use every day. That’s how AI Suite Pro, my Premiere plugin, was born.">Vengo de la dirección de fotografía. Hoy mezclo rodaje real, 3D e imagen generada, según lo que pida cada proyecto. Y programo: voy apuntando lo que echo en falta mientras trabajo, y algunas de esas notas acaban siendo herramientas que uso a diario. Así nació AI Suite Pro, mi plugin para Premiere.</p>
-    </div>
-    <div class="rv">
-    <div class="stats">
-      <div><b id="statN">12</b><span data-en="pieces on this site, between ads and own work">piezas en esta web, entre anuncios y obra propia</span></div>
-      <div><b>12</b><span data-en="awards and festival selections">premios y selecciones en festivales</span></div>
-      <div><b>30+</b><span data-en="AI models inside AI Suite Pro, my plugin for Premiere">modelos de IA dentro de AI Suite Pro, mi plugin para Premiere</span></div>
-      <div><b id="statB">14</b><span data-en="brands, from Magnum and KFC to ING, BBVA or Atlético de Madrid">marcas, de Magnum y KFC a ING, BBVA o el Atlético de Madrid</span></div>
-    </div>
-      <div class="svc">
-        <p class="eyebrow" data-en="What you can commission">Qué me puedes encargar</p>
-        <ul>
-          <li><b data-en="AI-generated campaigns">Campañas generadas con IA</b><span data-en="Creative direction, generation, music and edit, end to end.">Dirección creativa, generación, música y montaje, de principio a fin.</span></li>
-          <li><b data-en="Hybrid production">Producción híbrida</b><span data-en="AI consulting from pre-production, and generation over live action.">Consultoría de IA desde la preproducción y generación sobre rodaje real.</span></li>
-          <li><b data-en="AI VFX">VFX con IA</b><span data-en="Effects, transformations and generated shots to composite into a filmed spot.">Efectos, transformaciones y planos generados para integrar en un spot rodado.</span></li>
-          <li><b data-en="Music videos and fiction">Videoclips y ficción</b><span data-en="Direction and full production of the piece.">Dirección y realización completas de la pieza.</span></li>
-          <li><b data-en="Custom tools">Herramientas a medida</b><span data-en="Plugins and pipelines for editing and post-production teams.">Plugins y pipelines para equipos de montaje y postproducción.</span></li>
-        </ul>
+      <div class="bios">
+        <p class="bio lg" data-en="I work with agencies and production companies, and I write and direct my own stories. What I enjoy most is tuning the detail that changes a whole scene: that half second someone takes to answer.">Trabajo con agencias y productoras, y escribo y dirijo mis propias historias. Lo que más me gusta es afinar el detalle que cambia una escena entera: ese medio segundo que tarda alguien en contestar.</p>
+        <p class="bio lg" data-en="I come from cinematography. Today I mix live action, 3D and generated imagery, depending on what each project needs. And I code: I note down what I miss while I work, and some of those notes end up as tools I use every day. That’s how AI Suite Pro, my Premiere plugin, was born.">Vengo de la dirección de fotografía. Hoy mezclo rodaje real, 3D e imagen generada, según lo que pida cada proyecto. Y programo: voy apuntando lo que echo en falta mientras trabajo, y algunas de esas notas acaban siendo herramientas que uso a diario. Así nació AI Suite Pro, mi plugin para Premiere.</p>
       </div>
     </div>
   </div>
 
-  <div class="honors">
-    <div class="hon rv" id="premios">
-      <h3 class="hh" data-en="Awards">Premios</h3>
-      <p class="hp" data-en="Recognition for campaigns and pieces the studio has worked on.">Reconocimientos a campañas y piezas en las que ha trabajado el estudio.</p>
+  <div class="blk rv">
+    <div class="rail">
+      <p class="eyebrow">02 / 06</p>
+      <h3 data-en="In numbers">En cifras</h3>
+    </div>
+    <div class="body">
+      <div class="stats">
+      <div><b id="statN">12</b><span data-en="pieces on this site, between ads and own work">piezas en esta web, entre anuncios y obra propia</span></div>
+      <div><b>12</b><span data-en="awards and festival selections">premios y selecciones en festivales</span></div>
+      <div><b>30+</b><span data-en="AI models inside AI Suite Pro, my plugin for Premiere">modelos de IA dentro de AI Suite Pro, mi plugin para Premiere</span></div>
+      <div><b id="statB">14</b><span data-en="brands, from Magnum and KFC to ING, BBVA or Atlético de Madrid">marcas, de Magnum y KFC a ING, BBVA o el Atlético de Madrid</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk rv">
+    <div class="rail">
+      <p class="eyebrow">03 / 06</p>
+      <h3 data-en="Commissions">Encargos</h3>
+      <p data-en="What you can commission from me.">Qué me puedes encargar.</p>
+    </div>
+    <div class="body svc">
+        <ul>
+          <li><i class="mono">01</i><b data-en="AI-generated campaigns">Campañas generadas con IA</b><span data-en="Creative direction, generation, music and edit, end to end.">Dirección creativa, generación, música y montaje, de principio a fin.</span></li>
+          <li><i class="mono">02</i><b data-en="Hybrid production">Producción híbrida</b><span data-en="AI consulting from pre-production, and generation over live action.">Consultoría de IA desde la preproducción y generación sobre rodaje real.</span></li>
+          <li><i class="mono">03</i><b data-en="AI VFX">VFX con IA</b><span data-en="Effects, transformations and generated shots to composite into a filmed spot.">Efectos, transformaciones y planos generados para integrar en un spot rodado.</span></li>
+          <li><i class="mono">04</i><b data-en="Music videos and fiction">Videoclips y ficción</b><span data-en="Direction and full production of the piece.">Dirección y realización completas de la pieza.</span></li>
+          <li><i class="mono">05</i><b data-en="Custom tools">Herramientas a medida</b><span data-en="Plugins and pipelines for editing and post-production teams.">Plugins y pipelines para equipos de montaje y postproducción.</span></li>
+        </ul>
+    </div>
+  </div>
+
+  <div class="blk rv" id="premios">
+    <div class="rail">
+      <p class="eyebrow">04 / 06</p>
+      <h3 data-en="Awards">Premios</h3>
+      <p  data-en="Recognition for campaigns and pieces the studio has worked on.">Reconocimientos a campañas y piezas en las que ha trabajado el estudio.</p>
+    </div>
+    <div class="body">
       <ul class="hl">
       <li><span class="mono y">2026</span><span class="w" data-en="FAADA Award · Publifestival&lt;span>No te rayes, que no se raya · Balay × Sra. Rushmore. For showing that no real animals are needed on screen.&lt;/span>">Premio FAADA · Publifestival<span>No te rayes, que no se raya · Balay × Sra. Rushmore. Por demostrar que no hacen falta animales reales en pantalla.</span></span><span class="tg mono" data-en="Award">Premio</span></li>
       <li><span class="mono y">2026</span><span class="w" data-en="Premios Nacionales de Creatividad · c de c&lt;span>Silver Pleasure · Magnum × TwoJeys. In the Annual for Craft: Direction, Art Direction and Cinematography.&lt;/span>">Premios Nacionales de Creatividad · c de c<span>Silver Pleasure · Magnum × TwoJeys. Anuario en Craft: Dirección, Dirección de arte y Dirección de fotografía.</span></span><span class="tg mono" data-en="3 selections">3 selecciones</span></li>
@@ -917,9 +987,15 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
       <li><span class="mono y">2014</span><span class="w" data-en="Inspirational&lt;span>Piloto 360. Mobile category.&lt;/span>">Inspirational<span>Piloto 360. Categoría Mobile.</span></span><span class="tg mono" data-en="Bronze">Bronce</span></li>
       </ul>
     </div>
-    <div class="hon rv" id="charlas">
-      <h3 class="hh" data-en="Talks">Charlas</h3>
-      <p class="hp" data-en="On authorship and AI in professional film and advertising.">Sobre autoría e IA en el audiovisual profesional.</p>
+  </div>
+
+  <div class="blk rv" id="charlas">
+    <div class="rail">
+      <p class="eyebrow">05 / 06</p>
+      <h3 data-en="Talks">Charlas</h3>
+      <p  data-en="On authorship and AI in professional film and advertising.">Sobre autoría e IA en el audiovisual profesional.</p>
+    </div>
+    <div class="body">
       <ul class="hl">
       <li><span class="mono y">29.09.2026</span><span class="w" data-en="Desarrollando historias (Developing stories)&lt;span>Birras Sintéticas · TV or not TV. A commission, a personal story and a universe of his own: an ad, a film and a music video.&lt;/span>">Desarrollando historias<span>Birras Sintéticas · TV or not TV. Un encargo, una historia personal y un universo propio: un anuncio, una película y un videoclip.</span></span><span class="tg mono" data-en="Talk">Charla</span></li>
       <li><span class="mono y">13.03.2025</span><span class="w" data-en="Birras Sintéticas Vol. 2&lt;span>Bastardo Hostel, Madrid.&lt;/span>">Birras Sintéticas Vol. 2<span>Bastardo Hostel, Madrid.</span></span><span class="tg mono" data-en="Talk">Charla</span></li>
@@ -927,11 +1003,16 @@ html.land .work.making::before,html.land .work.lab::before{margin-bottom:1.6rem}
     </div>
   </div>
 
-  <div class="bwall rv">
-    <p class="eyebrow" data-en="Brands">Marcas</p>
-    <p class="bw" id="bw"></p>
-    <p class="eyebrow" style="margin-top:2.4rem" data-en="With agencies and production companies">Con agencias y productoras</p>
-    <p class="bw sm"><span>Havas<i>/</i></span> <span>Sra. Rushmore<i>/</i></span> <span>PS21<i>/</i></span> <span>ProudMary<i>/</i></span> <span>Attic Films<i>/</i></span> <span>Bosalay<i>/</i></span> <span>Be Sweet Films<i>/</i></span> <span>Sinedie<i>/</i></span> <span>Muscle Beach</span></p>
+  <div class="blk rv">
+    <div class="rail">
+      <p class="eyebrow">06 / 06</p>
+      <h3 data-en="Brands">Marcas</h3>
+    </div>
+    <div class="body">
+      <p class="bw" id="bw"></p>
+      <p class="eyebrow agn" data-en="With agencies and production companies">Con agencias y productoras</p>
+      <p class="bw sm"><span>Havas<i>/</i></span> <span>Sra. Rushmore<i>/</i></span> <span>PS21<i>/</i></span> <span>ProudMary<i>/</i></span> <span>Attic Films<i>/</i></span> <span>Bosalay<i>/</i></span> <span>Be Sweet Films<i>/</i></span> <span>Sinedie<i>/</i></span> <span>Muscle Beach</span></p>
+    </div>
   </div>
 </section>
 
@@ -1397,7 +1478,14 @@ function stepTarget(dir){
   if(k===0)return ()=>{lockUntil=stepUntil=performance.now()+900;scrollTo({top:0,behavior:RM?'auto':'smooth'})};
   return cur===b?goCase:()=>goRow(v[k-1]);
 }
-let whAcc=0,whLast=0,whLock=0,whT0=0,whN=0,whDir=0,whBase=0,whWheel=true,whStep=0,whMark=5;
+let whAcc=0,whLast=0,whLock=0,whT0=0,whN=0,whDir=0,whBase=0,whWheel=true,whStep=0,whMark=5,whHero=false;
+/* ¿está el ratón sobre la columna de fichas? Ahí el scroll va paso a paso; fuera, alrededor del monitor, va rápido */
+function overText(e){
+  const el=document.elementFromPoint(e.clientX,e.clientY),sec=el&&el.closest&&el.closest('.work');
+  if(!sec)return false;
+  const r=sec.getBoundingClientRect(),cs=getComputedStyle(sec);
+  return e.clientX>=r.left+parseFloat(cs.paddingLeft)-28&&e.clientX<=r.right-parseFloat(cs.paddingRight)+28;
+}
 addEventListener('wheel',e=>{
   if(mob||e.ctrlKey||e.metaKey||e.shiftKey||!cine.hidden||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
   const zr=zone.getBoundingClientRect();if(zr.bottom<vh*1.02)return;
@@ -1405,13 +1493,19 @@ addEventListener('wheel',e=>{
   e.preventDefault();
   const now=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?vh:1),ad=Math.abs(d),notch=ad>=50;
   /* un gesto son eventos seguidos en la misma dirección; se cuentan sus clics de rueda */
-  if(now-whLast>260||whDir!==dir){whAcc=0;whN=0;whBase=0;whWheel=true;whMark=5}
+  if(now-whLast>260||whDir!==dir){whAcc=0;whN=0;whBase=0;whWheel=true;whMark=5;whHero=false}
   whDir=dir;whLast=now;
   if(!notch)whWheel=false;
   else{
     if(!whBase||ad<whBase-1)whBase=ad;
     const m=ad/whBase;if(Math.abs(m-Math.round(m))>.06)whWheel=false;
     whN+=Math.max(1,Math.round(m));
+  }
+  /* con el ratón fuera de las fichas, cada clic de rueda (o cada 90 px de trackpad) pasa una pieza, sin esperas */
+  if(spy()&&!whHero&&!overText(e)){
+    whAcc+=d;
+    if(Math.abs(whAcc)<(notch?36:90)||now-whStep<45)return;
+    whAcc=0;whT0=whStep=now;whMark=whN;whLock=now+140;lastUser=now;go();return;
   }
   /* giro largo de rueda: a partir del séptimo clic seguido, cada dos clics pasa otra pieza.
      Nunca se suelta el scroll ni se vuelve atrás: son los mismos pasos, más seguidos */
@@ -1420,12 +1514,19 @@ addEventListener('wheel',e=>{
   if(now<whLock){if(!notch)whLock=Math.min(whT0+1400,Math.max(whLock,now+110));return}
   whAcc+=d;
   if(Math.abs(whAcc)<36)return;
+  /* el gesto que sale de la portada solo lleva al primer anuncio, esté donde esté el ratón */
+  if(!spy())whHero=true;
   whAcc=0;whT0=whStep=now;whMark=Math.max(whN,5);whLock=now+(notch?380:650);lastUser=now;go();
 },{passive:false});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
 
+/* cifras de El estudio: cuentan hasta su valor la primera vez que entran en pantalla */
+if(!RM){const sb=$$('.studio .stats b'),so=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;so.disconnect();
+  sb.forEach((el,k)=>{const m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],t0=performance.now()+k*110;el.textContent='0'+m[2];
+    const tick=now=>{const p=Math.min(1,Math.max(0,(now-t0)/950)),q=1-Math.pow(1-p,3);el.textContent=Math.round(n*q)+m[2];if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})},{threshold:.35});
+  so.observe($('.studio .stats'))}
 /* las capturas de AI Suite Pro se mueven un poco con el scroll */
 const shots=$('#shots');
 if(!RM)addEventListener('scroll',()=>{
